@@ -193,7 +193,7 @@ class Detail implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['arrival_flight_number'] = isset($data['arrival_flight_number']) ? $data['arrival_flight_number'] : null;
         $this->container['arrival_ship_name'] = isset($data['arrival_ship_name']) ? $data['arrival_ship_name'] : null;

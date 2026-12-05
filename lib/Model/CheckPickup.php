@@ -178,7 +178,7 @@ class CheckPickup implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['hours_before_consulting'] = isset($data['hours_before_consulting']) ? $data['hours_before_consulting'] : null;
         $this->container['must_check_pickup_time'] = isset($data['must_check_pickup_time']) ? $data['must_check_pickup_time'] : null;

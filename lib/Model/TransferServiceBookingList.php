@@ -211,7 +211,7 @@ self::TRANSFER_TYPE_SHARED,        ];
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['cancellation_policies'] = isset($data['cancellation_policies']) ? $data['cancellation_policies'] : null;
         $this->container['category'] = isset($data['category']) ? $data['category'] : null;
