@@ -173,7 +173,7 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['routes'] = isset($data['routes']) ? $data['routes'] : null;
         $this->container['search'] = isset($data['search']) ? $data['search'] : null;

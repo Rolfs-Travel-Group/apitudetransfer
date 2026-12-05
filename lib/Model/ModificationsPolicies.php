@@ -173,7 +173,7 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['cancellation'] = isset($data['cancellation']) ? $data['cancellation'] : null;
         $this->container['modification'] = isset($data['modification']) ? $data['modification'] : null;

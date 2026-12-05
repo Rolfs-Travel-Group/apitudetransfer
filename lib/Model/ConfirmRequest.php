@@ -188,7 +188,7 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['client_reference'] = isset($data['client_reference']) ? $data['client_reference'] : null;
         $this->container['holder'] = isset($data['holder']) ? $data['holder'] : null;

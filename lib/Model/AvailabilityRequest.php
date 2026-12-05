@@ -193,7 +193,7 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['come_back'] = isset($data['come_back']) ? $data['come_back'] : null;
         $this->container['departure'] = isset($data['departure']) ? $data['departure'] : null;

@@ -258,7 +258,7 @@ self::STATUS_MODIFIED,        ];
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['booking_file_id'] = isset($data['booking_file_id']) ? $data['booking_file_id'] : null;
         $this->container['client_reference'] = isset($data['client_reference']) ? $data['client_reference'] : null;
