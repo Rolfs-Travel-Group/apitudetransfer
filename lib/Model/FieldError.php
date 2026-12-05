@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FieldError
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * FieldError Class Doc Comment
@@ -58,8 +59,10 @@ class FieldError implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'code' => 'string',
-'field' => 'string',
-'message' => 'string'    ];
+        'field' => 'string',
+        'message' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class FieldError implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'code' => null,
-'field' => null,
-'message' => null    ];
+        'field' => null,
+        'message' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class FieldError implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'code' => 'code',
-'field' => 'field',
-'message' => 'message'    ];
+        'field' => 'field',
+        'message' => 'message'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class FieldError implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'code' => 'setCode',
-'field' => 'setField',
-'message' => 'setMessage'    ];
+        'field' => 'setField',
+        'message' => 'setMessage'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class FieldError implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'code' => 'getCode',
-'field' => 'getField',
-'message' => 'getMessage'    ];
+        'field' => 'getField',
+        'message' => 'getMessage'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -163,7 +174,7 @@ class FieldError implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

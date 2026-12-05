@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferServiceBooking
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferServiceBooking Class Doc Comment
@@ -58,26 +59,28 @@ class TransferServiceBooking implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'arrival_flight_number' => 'string',
-'arrival_ship_name' => 'string',
-'arrival_train_info' => '\Swagger\Client\Model\TrainInfo',
-'cancellation_policies' => '\Swagger\Client\Model\CancellationPolicy[]',
-'category' => '\Swagger\Client\Model\Category',
-'content' => '\Swagger\Client\Model\TransferServiceContent',
-'departure_flight_number' => 'string',
-'departure_ship_name' => 'string',
-'departure_train_info' => '\Swagger\Client\Model\TrainInfo',
-'factsheet_id' => 'int',
-'id' => 'int',
-'links' => '\Swagger\Client\Model\Link[]',
-'paxes' => '\Swagger\Client\Model\Pax[]',
-'pickup_information' => '\Swagger\Client\Model\PickupInformation',
-'price' => '\Swagger\Client\Model\Price',
-'rate_key' => 'string',
-'source_market_emergency_number' => 'string',
-'status' => 'string',
-'transfer_details' => '\Swagger\Client\Model\TransferDetail[]',
-'transfer_type' => 'string',
-'vehicle' => '\Swagger\Client\Model\Vehicle'    ];
+        'arrival_ship_name' => 'string',
+        'arrival_train_info' => '\Swagger\Client\Model\TrainInfo',
+        'cancellation_policies' => '\Swagger\Client\Model\CancellationPolicy[]',
+        'category' => '\Swagger\Client\Model\Category',
+        'content' => '\Swagger\Client\Model\TransferServiceContent',
+        'departure_flight_number' => 'string',
+        'departure_ship_name' => 'string',
+        'departure_train_info' => '\Swagger\Client\Model\TrainInfo',
+        'factsheet_id' => 'int',
+        'id' => 'int',
+        'links' => '\Swagger\Client\Model\Link[]',
+        'paxes' => '\Swagger\Client\Model\Pax[]',
+        'pickup_information' => '\Swagger\Client\Model\PickupInformation',
+        'price' => '\Swagger\Client\Model\Price',
+        'rate_key' => 'string',
+        'source_market_emergency_number' => 'string',
+        'status' => 'string',
+        'transfer_details' => '\Swagger\Client\Model\TransferDetail[]',
+        'transfer_type' => 'string',
+        'vehicle' => '\Swagger\Client\Model\Vehicle'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -86,26 +89,28 @@ class TransferServiceBooking implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'arrival_flight_number' => null,
-'arrival_ship_name' => null,
-'arrival_train_info' => null,
-'cancellation_policies' => null,
-'category' => null,
-'content' => null,
-'departure_flight_number' => null,
-'departure_ship_name' => null,
-'departure_train_info' => null,
-'factsheet_id' => 'int32',
-'id' => 'int32',
-'links' => null,
-'paxes' => null,
-'pickup_information' => null,
-'price' => null,
-'rate_key' => null,
-'source_market_emergency_number' => null,
-'status' => null,
-'transfer_details' => null,
-'transfer_type' => null,
-'vehicle' => null    ];
+        'arrival_ship_name' => null,
+        'arrival_train_info' => null,
+        'cancellation_policies' => null,
+        'category' => null,
+        'content' => null,
+        'departure_flight_number' => null,
+        'departure_ship_name' => null,
+        'departure_train_info' => null,
+        'factsheet_id' => 'int32',
+        'id' => 'int32',
+        'links' => null,
+        'paxes' => null,
+        'pickup_information' => null,
+        'price' => null,
+        'rate_key' => null,
+        'source_market_emergency_number' => null,
+        'status' => null,
+        'transfer_details' => null,
+        'transfer_type' => null,
+        'vehicle' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -135,26 +140,28 @@ class TransferServiceBooking implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'arrival_flight_number' => 'arrivalFlightNumber',
-'arrival_ship_name' => 'arrivalShipName',
-'arrival_train_info' => 'arrivalTrainInfo',
-'cancellation_policies' => 'cancellationPolicies',
-'category' => 'category',
-'content' => 'content',
-'departure_flight_number' => 'departureFlightNumber',
-'departure_ship_name' => 'departureShipName',
-'departure_train_info' => 'departureTrainInfo',
-'factsheet_id' => 'factsheetId',
-'id' => 'id',
-'links' => 'links',
-'paxes' => 'paxes',
-'pickup_information' => 'pickupInformation',
-'price' => 'price',
-'rate_key' => 'rateKey',
-'source_market_emergency_number' => 'sourceMarketEmergencyNumber',
-'status' => 'status',
-'transfer_details' => 'transferDetails',
-'transfer_type' => 'transferType',
-'vehicle' => 'vehicle'    ];
+        'arrival_ship_name' => 'arrivalShipName',
+        'arrival_train_info' => 'arrivalTrainInfo',
+        'cancellation_policies' => 'cancellationPolicies',
+        'category' => 'category',
+        'content' => 'content',
+        'departure_flight_number' => 'departureFlightNumber',
+        'departure_ship_name' => 'departureShipName',
+        'departure_train_info' => 'departureTrainInfo',
+        'factsheet_id' => 'factsheetId',
+        'id' => 'id',
+        'links' => 'links',
+        'paxes' => 'paxes',
+        'pickup_information' => 'pickupInformation',
+        'price' => 'price',
+        'rate_key' => 'rateKey',
+        'source_market_emergency_number' => 'sourceMarketEmergencyNumber',
+        'status' => 'status',
+        'transfer_details' => 'transferDetails',
+        'transfer_type' => 'transferType',
+        'vehicle' => 'vehicle'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -163,26 +170,28 @@ class TransferServiceBooking implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'arrival_flight_number' => 'setArrivalFlightNumber',
-'arrival_ship_name' => 'setArrivalShipName',
-'arrival_train_info' => 'setArrivalTrainInfo',
-'cancellation_policies' => 'setCancellationPolicies',
-'category' => 'setCategory',
-'content' => 'setContent',
-'departure_flight_number' => 'setDepartureFlightNumber',
-'departure_ship_name' => 'setDepartureShipName',
-'departure_train_info' => 'setDepartureTrainInfo',
-'factsheet_id' => 'setFactsheetId',
-'id' => 'setId',
-'links' => 'setLinks',
-'paxes' => 'setPaxes',
-'pickup_information' => 'setPickupInformation',
-'price' => 'setPrice',
-'rate_key' => 'setRateKey',
-'source_market_emergency_number' => 'setSourceMarketEmergencyNumber',
-'status' => 'setStatus',
-'transfer_details' => 'setTransferDetails',
-'transfer_type' => 'setTransferType',
-'vehicle' => 'setVehicle'    ];
+        'arrival_ship_name' => 'setArrivalShipName',
+        'arrival_train_info' => 'setArrivalTrainInfo',
+        'cancellation_policies' => 'setCancellationPolicies',
+        'category' => 'setCategory',
+        'content' => 'setContent',
+        'departure_flight_number' => 'setDepartureFlightNumber',
+        'departure_ship_name' => 'setDepartureShipName',
+        'departure_train_info' => 'setDepartureTrainInfo',
+        'factsheet_id' => 'setFactsheetId',
+        'id' => 'setId',
+        'links' => 'setLinks',
+        'paxes' => 'setPaxes',
+        'pickup_information' => 'setPickupInformation',
+        'price' => 'setPrice',
+        'rate_key' => 'setRateKey',
+        'source_market_emergency_number' => 'setSourceMarketEmergencyNumber',
+        'status' => 'setStatus',
+        'transfer_details' => 'setTransferDetails',
+        'transfer_type' => 'setTransferType',
+        'vehicle' => 'setVehicle'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -191,26 +200,28 @@ class TransferServiceBooking implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'arrival_flight_number' => 'getArrivalFlightNumber',
-'arrival_ship_name' => 'getArrivalShipName',
-'arrival_train_info' => 'getArrivalTrainInfo',
-'cancellation_policies' => 'getCancellationPolicies',
-'category' => 'getCategory',
-'content' => 'getContent',
-'departure_flight_number' => 'getDepartureFlightNumber',
-'departure_ship_name' => 'getDepartureShipName',
-'departure_train_info' => 'getDepartureTrainInfo',
-'factsheet_id' => 'getFactsheetId',
-'id' => 'getId',
-'links' => 'getLinks',
-'paxes' => 'getPaxes',
-'pickup_information' => 'getPickupInformation',
-'price' => 'getPrice',
-'rate_key' => 'getRateKey',
-'source_market_emergency_number' => 'getSourceMarketEmergencyNumber',
-'status' => 'getStatus',
-'transfer_details' => 'getTransferDetails',
-'transfer_type' => 'getTransferType',
-'vehicle' => 'getVehicle'    ];
+        'arrival_ship_name' => 'getArrivalShipName',
+        'arrival_train_info' => 'getArrivalTrainInfo',
+        'cancellation_policies' => 'getCancellationPolicies',
+        'category' => 'getCategory',
+        'content' => 'getContent',
+        'departure_flight_number' => 'getDepartureFlightNumber',
+        'departure_ship_name' => 'getDepartureShipName',
+        'departure_train_info' => 'getDepartureTrainInfo',
+        'factsheet_id' => 'getFactsheetId',
+        'id' => 'getId',
+        'links' => 'getLinks',
+        'paxes' => 'getPaxes',
+        'pickup_information' => 'getPickupInformation',
+        'price' => 'getPrice',
+        'rate_key' => 'getRateKey',
+        'source_market_emergency_number' => 'getSourceMarketEmergencyNumber',
+        'status' => 'getStatus',
+        'transfer_details' => 'getTransferDetails',
+        'transfer_type' => 'getTransferType',
+        'vehicle' => 'getVehicle'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -254,10 +265,10 @@ class TransferServiceBooking implements ModelInterface, ArrayAccess
     }
 
     const STATUS_CONFIRMED = 'CONFIRMED';
-const STATUS_CANCELLED = 'CANCELLED';
-const STATUS_MODIFIED = 'MODIFIED';
-const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
-const TRANSFER_TYPE_SHARED = 'SHARED';
+    const STATUS_CANCELLED = 'CANCELLED';
+    const STATUS_MODIFIED = 'MODIFIED';
+    const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
+    const TRANSFER_TYPE_SHARED = 'SHARED';
 
     /**
      * Gets allowable values of the enum
@@ -268,8 +279,10 @@ const TRANSFER_TYPE_SHARED = 'SHARED';
     {
         return [
             self::STATUS_CONFIRMED,
-self::STATUS_CANCELLED,
-self::STATUS_MODIFIED,        ];
+            self::STATUS_CANCELLED,
+            self::STATUS_MODIFIED,
+
+        ];
     }
     /**
      * Gets allowable values of the enum
@@ -280,7 +293,9 @@ self::STATUS_MODIFIED,        ];
     {
         return [
             self::TRANSFER_TYPE__PRIVATE,
-self::TRANSFER_TYPE_SHARED,        ];
+            self::TRANSFER_TYPE_SHARED,
+
+        ];
     }
 
     /**

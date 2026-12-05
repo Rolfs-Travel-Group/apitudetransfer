@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferServiceAvail
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferServiceAvail Class Doc Comment
@@ -58,19 +59,21 @@ class TransferServiceAvail implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'cancellation_policies' => '\Swagger\Client\Model\CancellationPolicy[]',
-'category' => '\Swagger\Client\Model\Category',
-'content' => '\Swagger\Client\Model\TransferServiceContent',
-'direction' => 'string',
-'factsheet_id' => 'int',
-'id' => 'int',
-'links' => '\Swagger\Client\Model\Link[]',
-'max_pax_capacity' => 'int',
-'min_pax_capacity' => 'int',
-'pickup_information' => '\Swagger\Client\Model\PickupInformation',
-'price' => '\Swagger\Client\Model\Price',
-'rate_key' => 'string',
-'transfer_type' => 'string',
-'vehicle' => '\Swagger\Client\Model\Vehicle'    ];
+        'category' => '\Swagger\Client\Model\Category',
+        'content' => '\Swagger\Client\Model\TransferServiceContent',
+        'direction' => 'string',
+        'factsheet_id' => 'int',
+        'id' => 'int',
+        'links' => '\Swagger\Client\Model\Link[]',
+        'max_pax_capacity' => 'int',
+        'min_pax_capacity' => 'int',
+        'pickup_information' => '\Swagger\Client\Model\PickupInformation',
+        'price' => '\Swagger\Client\Model\Price',
+        'rate_key' => 'string',
+        'transfer_type' => 'string',
+        'vehicle' => '\Swagger\Client\Model\Vehicle'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -79,19 +82,21 @@ class TransferServiceAvail implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'cancellation_policies' => null,
-'category' => null,
-'content' => null,
-'direction' => null,
-'factsheet_id' => 'int32',
-'id' => 'int32',
-'links' => null,
-'max_pax_capacity' => 'int32',
-'min_pax_capacity' => 'int32',
-'pickup_information' => null,
-'price' => null,
-'rate_key' => null,
-'transfer_type' => null,
-'vehicle' => null    ];
+        'category' => null,
+        'content' => null,
+        'direction' => null,
+        'factsheet_id' => 'int32',
+        'id' => 'int32',
+        'links' => null,
+        'max_pax_capacity' => 'int32',
+        'min_pax_capacity' => 'int32',
+        'pickup_information' => null,
+        'price' => null,
+        'rate_key' => null,
+        'transfer_type' => null,
+        'vehicle' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -121,19 +126,21 @@ class TransferServiceAvail implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'cancellation_policies' => 'cancellationPolicies',
-'category' => 'category',
-'content' => 'content',
-'direction' => 'direction',
-'factsheet_id' => 'factsheetId',
-'id' => 'id',
-'links' => 'links',
-'max_pax_capacity' => 'maxPaxCapacity',
-'min_pax_capacity' => 'minPaxCapacity',
-'pickup_information' => 'pickupInformation',
-'price' => 'price',
-'rate_key' => 'rateKey',
-'transfer_type' => 'transferType',
-'vehicle' => 'vehicle'    ];
+        'category' => 'category',
+        'content' => 'content',
+        'direction' => 'direction',
+        'factsheet_id' => 'factsheetId',
+        'id' => 'id',
+        'links' => 'links',
+        'max_pax_capacity' => 'maxPaxCapacity',
+        'min_pax_capacity' => 'minPaxCapacity',
+        'pickup_information' => 'pickupInformation',
+        'price' => 'price',
+        'rate_key' => 'rateKey',
+        'transfer_type' => 'transferType',
+        'vehicle' => 'vehicle'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -142,19 +149,21 @@ class TransferServiceAvail implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'cancellation_policies' => 'setCancellationPolicies',
-'category' => 'setCategory',
-'content' => 'setContent',
-'direction' => 'setDirection',
-'factsheet_id' => 'setFactsheetId',
-'id' => 'setId',
-'links' => 'setLinks',
-'max_pax_capacity' => 'setMaxPaxCapacity',
-'min_pax_capacity' => 'setMinPaxCapacity',
-'pickup_information' => 'setPickupInformation',
-'price' => 'setPrice',
-'rate_key' => 'setRateKey',
-'transfer_type' => 'setTransferType',
-'vehicle' => 'setVehicle'    ];
+        'category' => 'setCategory',
+        'content' => 'setContent',
+        'direction' => 'setDirection',
+        'factsheet_id' => 'setFactsheetId',
+        'id' => 'setId',
+        'links' => 'setLinks',
+        'max_pax_capacity' => 'setMaxPaxCapacity',
+        'min_pax_capacity' => 'setMinPaxCapacity',
+        'pickup_information' => 'setPickupInformation',
+        'price' => 'setPrice',
+        'rate_key' => 'setRateKey',
+        'transfer_type' => 'setTransferType',
+        'vehicle' => 'setVehicle'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -163,19 +172,21 @@ class TransferServiceAvail implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'cancellation_policies' => 'getCancellationPolicies',
-'category' => 'getCategory',
-'content' => 'getContent',
-'direction' => 'getDirection',
-'factsheet_id' => 'getFactsheetId',
-'id' => 'getId',
-'links' => 'getLinks',
-'max_pax_capacity' => 'getMaxPaxCapacity',
-'min_pax_capacity' => 'getMinPaxCapacity',
-'pickup_information' => 'getPickupInformation',
-'price' => 'getPrice',
-'rate_key' => 'getRateKey',
-'transfer_type' => 'getTransferType',
-'vehicle' => 'getVehicle'    ];
+        'category' => 'getCategory',
+        'content' => 'getContent',
+        'direction' => 'getDirection',
+        'factsheet_id' => 'getFactsheetId',
+        'id' => 'getId',
+        'links' => 'getLinks',
+        'max_pax_capacity' => 'getMaxPaxCapacity',
+        'min_pax_capacity' => 'getMinPaxCapacity',
+        'pickup_information' => 'getPickupInformation',
+        'price' => 'getPrice',
+        'rate_key' => 'getRateKey',
+        'transfer_type' => 'getTransferType',
+        'vehicle' => 'getVehicle'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -219,9 +230,9 @@ class TransferServiceAvail implements ModelInterface, ArrayAccess
     }
 
     const DIRECTION_DEPARTURE = 'DEPARTURE';
-const DIRECTION__ARRIVAL = 'ARRIVAL';
-const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
-const TRANSFER_TYPE_SHARED = 'SHARED';
+    const DIRECTION__ARRIVAL = 'ARRIVAL';
+    const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
+    const TRANSFER_TYPE_SHARED = 'SHARED';
 
     /**
      * Gets allowable values of the enum
@@ -232,7 +243,9 @@ const TRANSFER_TYPE_SHARED = 'SHARED';
     {
         return [
             self::DIRECTION_DEPARTURE,
-self::DIRECTION__ARRIVAL,        ];
+            self::DIRECTION__ARRIVAL,
+
+        ];
     }
     /**
      * Gets allowable values of the enum
@@ -243,7 +256,9 @@ self::DIRECTION__ARRIVAL,        ];
     {
         return [
             self::TRANSFER_TYPE__PRIVATE,
-self::TRANSFER_TYPE_SHARED,        ];
+            self::TRANSFER_TYPE_SHARED,
+
+        ];
     }
 
     /**

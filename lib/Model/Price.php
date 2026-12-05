@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Price
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Price Class Doc Comment
@@ -58,8 +59,10 @@ class Price implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'currency_id' => 'string',
-'net_amount' => 'float',
-'total_amount' => 'float'    ];
+        'net_amount' => 'float',
+        'total_amount' => 'float'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class Price implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'currency_id' => null,
-'net_amount' => null,
-'total_amount' => null    ];
+        'net_amount' => null,
+        'total_amount' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class Price implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'currency_id' => 'currencyId',
-'net_amount' => 'netAmount',
-'total_amount' => 'totalAmount'    ];
+        'net_amount' => 'netAmount',
+        'total_amount' => 'totalAmount'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class Price implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'currency_id' => 'setCurrencyId',
-'net_amount' => 'setNetAmount',
-'total_amount' => 'setTotalAmount'    ];
+        'net_amount' => 'setNetAmount',
+        'total_amount' => 'setTotalAmount'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class Price implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'currency_id' => 'getCurrencyId',
-'net_amount' => 'getNetAmount',
-'total_amount' => 'getTotalAmount'    ];
+        'net_amount' => 'getNetAmount',
+        'total_amount' => 'getTotalAmount'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -163,7 +174,7 @@ class Price implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

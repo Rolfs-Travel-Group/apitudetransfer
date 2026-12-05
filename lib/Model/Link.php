@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Link
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Link Class Doc Comment
@@ -58,8 +59,10 @@ class Link implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'href' => 'string',
-'method' => 'string',
-'rel' => 'string'    ];
+        'method' => 'string',
+        'rel' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class Link implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'href' => null,
-'method' => null,
-'rel' => null    ];
+        'method' => null,
+        'rel' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class Link implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'href' => 'href',
-'method' => 'method',
-'rel' => 'rel'    ];
+        'method' => 'method',
+        'rel' => 'rel'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class Link implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'href' => 'setHref',
-'method' => 'setMethod',
-'rel' => 'setRel'    ];
+        'method' => 'setMethod',
+        'rel' => 'setRel'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class Link implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'href' => 'getHref',
-'method' => 'getMethod',
-'rel' => 'getRel'    ];
+        'method' => 'getMethod',
+        'rel' => 'getRel'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -163,7 +174,7 @@ class Link implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

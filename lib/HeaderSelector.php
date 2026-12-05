@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ApiException
  * PHP version 5
@@ -27,7 +28,7 @@
 
 namespace Swagger\Client;
 
-use \Exception;
+use Exception;
 
 /**
  * ApiException Class Doc Comment
@@ -39,7 +40,6 @@ use \Exception;
  */
 class HeaderSelector
 {
-
     /**
      * @param string[] $accept
      * @param string[] $contentTypes
@@ -81,11 +81,13 @@ class HeaderSelector
     {
         if (count($accept) === 0 || (count($accept) === 1 && $accept[0] === '')) {
             return null;
-        } elseif (preg_grep("/application\/json/i", $accept)) {
-            return 'application/json';
-        } else {
-            return implode(',', $accept);
         }
+
+        if (preg_grep("/application\/json/i", $accept)) {
+            return 'application/json';
+        }
+
+        return implode(',', $accept);
     }
 
     /**
@@ -99,11 +101,12 @@ class HeaderSelector
     {
         if (count($contentType) === 0 || (count($contentType) === 1 && $contentType[0] === '')) {
             return 'application/json';
-        } elseif (preg_grep("/application\/json/i", $contentType)) {
-            return 'application/json';
-        } else {
-            return implode(',', $contentType);
         }
+
+        if (preg_grep("/application\/json/i", $contentType)) {
+            return 'application/json';
+        }
+
+        return implode(',', $contentType);
     }
 }
-

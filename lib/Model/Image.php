@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Image
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Image Class Doc Comment
@@ -58,7 +59,9 @@ class Image implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'type' => 'string',
-'url' => 'string'    ];
+        'url' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class Image implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'type' => null,
-'url' => null    ];
+        'url' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class Image implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'type' => 'type',
-'url' => 'url'    ];
+        'url' => 'url'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class Image implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'type' => 'setType',
-'url' => 'setUrl'    ];
+        'url' => 'setUrl'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class Image implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'type' => 'getType',
-'url' => 'getUrl'    ];
+        'url' => 'getUrl'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -159,9 +170,9 @@ class Image implements ModelInterface, ArrayAccess
     }
 
     const TYPE_SMALL = 'SMALL';
-const TYPE_MEDIUM = 'MEDIUM';
-const TYPE_LARGE = 'LARGE';
-const TYPE_EXTRALARGE = 'EXTRALARGE';
+    const TYPE_MEDIUM = 'MEDIUM';
+    const TYPE_LARGE = 'LARGE';
+    const TYPE_EXTRALARGE = 'EXTRALARGE';
 
     /**
      * Gets allowable values of the enum
@@ -172,9 +183,11 @@ const TYPE_EXTRALARGE = 'EXTRALARGE';
     {
         return [
             self::TYPE_SMALL,
-self::TYPE_MEDIUM,
-self::TYPE_LARGE,
-self::TYPE_EXTRALARGE,        ];
+            self::TYPE_MEDIUM,
+            self::TYPE_LARGE,
+            self::TYPE_EXTRALARGE,
+
+        ];
     }
 
     /**

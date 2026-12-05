@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AvailabilityApi
  * PHP version 5
@@ -63,11 +64,6 @@ class AvailabilityApi
      */
     protected $headerSelector;
 
-    /**
-     * @param ClientInterface $client
-     * @param Configuration   $config
-     * @param HeaderSelector  $selector
-     */
     public function __construct(
         ?ClientInterface $client = null,
         ?Configuration $config = null,
@@ -78,9 +74,6 @@ class AvailabilityApi
         $this->headerSelector = $selector ?: new HeaderSelector();
     }
 
-    /**
-     * @return Configuration
-     */
     public function getConfig(): Configuration
     {
         return $this->config;
@@ -178,7 +171,6 @@ class AvailabilityApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -386,7 +378,6 @@ class AvailabilityApi
         $httpBody = '';
         $multipart = false;
 
-
         // path params
         if ($language !== null) {
             $resourcePath = str_replace(
@@ -493,10 +484,8 @@ class AvailabilityApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -623,7 +612,6 @@ class AvailabilityApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -840,7 +828,6 @@ class AvailabilityApi
         $httpBody = '';
         $multipart = false;
 
-
         // path params
         if ($language !== null) {
             $resourcePath = str_replace(
@@ -955,10 +942,8 @@ class AvailabilityApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -1083,7 +1068,6 @@ class AvailabilityApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -1353,10 +1337,8 @@ class AvailabilityApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);

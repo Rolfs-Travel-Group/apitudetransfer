@@ -1,4 +1,5 @@
 <?php
+
 /**
  * InvoiceCompany
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * InvoiceCompany Class Doc Comment
@@ -58,7 +59,9 @@ class InvoiceCompany implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'name' => 'string',
-'vat_number' => 'string'    ];
+        'vat_number' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class InvoiceCompany implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'name' => null,
-'vat_number' => null    ];
+        'vat_number' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class InvoiceCompany implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'name' => 'name',
-'vat_number' => 'vatNumber'    ];
+        'vat_number' => 'vatNumber'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class InvoiceCompany implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'name' => 'setName',
-'vat_number' => 'setVatNumber'    ];
+        'vat_number' => 'setVatNumber'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class InvoiceCompany implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'name' => 'getName',
-'vat_number' => 'getVatNumber'    ];
+        'vat_number' => 'getVatNumber'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class InvoiceCompany implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

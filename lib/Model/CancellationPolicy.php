@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CancellationPolicy
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * CancellationPolicy Class Doc Comment
@@ -58,8 +59,10 @@ class CancellationPolicy implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'amount' => 'float',
-'currency_id' => 'string',
-'from' => 'string'    ];
+        'currency_id' => 'string',
+        'from' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class CancellationPolicy implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'amount' => null,
-'currency_id' => null,
-'from' => null    ];
+        'currency_id' => null,
+        'from' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class CancellationPolicy implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'amount' => 'amount',
-'currency_id' => 'currencyId',
-'from' => 'from'    ];
+        'currency_id' => 'currencyId',
+        'from' => 'from'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class CancellationPolicy implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'amount' => 'setAmount',
-'currency_id' => 'setCurrencyId',
-'from' => 'setFrom'    ];
+        'currency_id' => 'setCurrencyId',
+        'from' => 'setFrom'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class CancellationPolicy implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'amount' => 'getAmount',
-'currency_id' => 'getCurrencyId',
-'from' => 'getFrom'    ];
+        'currency_id' => 'getCurrencyId',
+        'from' => 'getFrom'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -163,7 +174,7 @@ class CancellationPolicy implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

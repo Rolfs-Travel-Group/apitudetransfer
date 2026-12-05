@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferDetail
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferDetail Class Doc Comment
@@ -58,9 +59,11 @@ class TransferDetail implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'code' => 'string',
-'company_name' => 'string',
-'direction' => 'string',
-'type' => 'string'    ];
+        'company_name' => 'string',
+        'direction' => 'string',
+        'type' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -69,9 +72,11 @@ class TransferDetail implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'code' => null,
-'company_name' => null,
-'direction' => null,
-'type' => null    ];
+        'company_name' => null,
+        'direction' => null,
+        'type' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -101,9 +106,11 @@ class TransferDetail implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'code' => 'code',
-'company_name' => 'companyName',
-'direction' => 'direction',
-'type' => 'type'    ];
+        'company_name' => 'companyName',
+        'direction' => 'direction',
+        'type' => 'type'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -112,9 +119,11 @@ class TransferDetail implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'code' => 'setCode',
-'company_name' => 'setCompanyName',
-'direction' => 'setDirection',
-'type' => 'setType'    ];
+        'company_name' => 'setCompanyName',
+        'direction' => 'setDirection',
+        'type' => 'setType'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -123,9 +132,11 @@ class TransferDetail implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'code' => 'getCode',
-'company_name' => 'getCompanyName',
-'direction' => 'getDirection',
-'type' => 'getType'    ];
+        'company_name' => 'getCompanyName',
+        'direction' => 'getDirection',
+        'type' => 'getType'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -169,10 +180,10 @@ class TransferDetail implements ModelInterface, ArrayAccess
     }
 
     const DIRECTION_ARRIVAL = 'ARRIVAL';
-const DIRECTION_DEPARTURE = 'DEPARTURE';
-const TYPE_FLIGHT = 'FLIGHT';
-const TYPE_CRUISE = 'CRUISE';
-const TYPE_TRAIN = 'TRAIN';
+    const DIRECTION_DEPARTURE = 'DEPARTURE';
+    const TYPE_FLIGHT = 'FLIGHT';
+    const TYPE_CRUISE = 'CRUISE';
+    const TYPE_TRAIN = 'TRAIN';
 
     /**
      * Gets allowable values of the enum
@@ -183,7 +194,9 @@ const TYPE_TRAIN = 'TRAIN';
     {
         return [
             self::DIRECTION_ARRIVAL,
-self::DIRECTION_DEPARTURE,        ];
+            self::DIRECTION_DEPARTURE,
+
+        ];
     }
     /**
      * Gets allowable values of the enum
@@ -194,8 +207,10 @@ self::DIRECTION_DEPARTURE,        ];
     {
         return [
             self::TYPE_FLIGHT,
-self::TYPE_CRUISE,
-self::TYPE_TRAIN,        ];
+            self::TYPE_CRUISE,
+            self::TYPE_TRAIN,
+
+        ];
     }
 
     /**

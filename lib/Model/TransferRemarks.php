@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferRemarks
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferRemarks Class Doc Comment
@@ -58,8 +59,10 @@ class TransferRemarks implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'description' => 'string',
-'mandatory' => 'bool',
-'type' => 'string'    ];
+        'mandatory' => 'bool',
+        'type' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class TransferRemarks implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'description' => null,
-'mandatory' => null,
-'type' => null    ];
+        'mandatory' => null,
+        'type' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class TransferRemarks implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'description' => 'description',
-'mandatory' => 'mandatory',
-'type' => 'type'    ];
+        'mandatory' => 'mandatory',
+        'type' => 'type'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class TransferRemarks implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'description' => 'setDescription',
-'mandatory' => 'setMandatory',
-'type' => 'setType'    ];
+        'mandatory' => 'setMandatory',
+        'type' => 'setType'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class TransferRemarks implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'description' => 'getDescription',
-'mandatory' => 'getMandatory',
-'type' => 'getType'    ];
+        'mandatory' => 'getMandatory',
+        'type' => 'getType'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -164,7 +175,7 @@ class TransferRemarks implements ModelInterface, ArrayAccess
     }
 
     const TYPE_CONTRACT = 'CONTRACT';
-const TYPE_AGENCY = 'AGENCY';
+    const TYPE_AGENCY = 'AGENCY';
 
     /**
      * Gets allowable values of the enum
@@ -175,7 +186,9 @@ const TYPE_AGENCY = 'AGENCY';
     {
         return [
             self::TYPE_CONTRACT,
-self::TYPE_AGENCY,        ];
+            self::TYPE_AGENCY,
+
+        ];
     }
 
     /**

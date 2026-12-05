@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferPoint
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferPoint Class Doc Comment
@@ -58,8 +59,10 @@ class TransferPoint implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'code' => 'string',
-'description' => 'string',
-'type' => 'string'    ];
+        'description' => 'string',
+        'type' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class TransferPoint implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'code' => null,
-'description' => null,
-'type' => null    ];
+        'description' => null,
+        'type' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class TransferPoint implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'code' => 'code',
-'description' => 'description',
-'type' => 'type'    ];
+        'description' => 'description',
+        'type' => 'type'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class TransferPoint implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'code' => 'setCode',
-'description' => 'setDescription',
-'type' => 'setType'    ];
+        'description' => 'setDescription',
+        'type' => 'setType'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class TransferPoint implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'code' => 'getCode',
-'description' => 'getDescription',
-'type' => 'getType'    ];
+        'description' => 'getDescription',
+        'type' => 'getType'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -164,11 +175,11 @@ class TransferPoint implements ModelInterface, ArrayAccess
     }
 
     const TYPE_GIATA = 'GIATA';
-const TYPE_ATLAS = 'ATLAS';
-const TYPE_IATA = 'IATA';
-const TYPE_PORT = 'PORT';
-const TYPE_STATION = 'STATION';
-const TYPE_GPS = 'GPS';
+    const TYPE_ATLAS = 'ATLAS';
+    const TYPE_IATA = 'IATA';
+    const TYPE_PORT = 'PORT';
+    const TYPE_STATION = 'STATION';
+    const TYPE_GPS = 'GPS';
 
     /**
      * Gets allowable values of the enum
@@ -179,11 +190,13 @@ const TYPE_GPS = 'GPS';
     {
         return [
             self::TYPE_GIATA,
-self::TYPE_ATLAS,
-self::TYPE_IATA,
-self::TYPE_PORT,
-self::TYPE_STATION,
-self::TYPE_GPS,        ];
+            self::TYPE_ATLAS,
+            self::TYPE_IATA,
+            self::TYPE_PORT,
+            self::TYPE_STATION,
+            self::TYPE_GPS,
+
+        ];
     }
 
     /**

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AvailabilityRoutesRequest
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * AvailabilityRoutesRequest Class Doc Comment
@@ -58,11 +59,13 @@ class AvailabilityRoutesRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'category' => 'string',
-'language' => 'string',
-'occupancy' => '\Swagger\Client\Model\Occupancy',
-'routes' => '\Swagger\Client\Model\RouteRequestDTO[]',
-'type' => 'string',
-'vehicle' => 'string'    ];
+        'language' => 'string',
+        'occupancy' => '\Swagger\Client\Model\Occupancy',
+        'routes' => '\Swagger\Client\Model\RouteRequestDTO[]',
+        'type' => 'string',
+        'vehicle' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -71,11 +74,13 @@ class AvailabilityRoutesRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'category' => null,
-'language' => null,
-'occupancy' => null,
-'routes' => null,
-'type' => null,
-'vehicle' => null    ];
+        'language' => null,
+        'occupancy' => null,
+        'routes' => null,
+        'type' => null,
+        'vehicle' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -105,11 +110,13 @@ class AvailabilityRoutesRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'category' => 'category',
-'language' => 'language',
-'occupancy' => 'occupancy',
-'routes' => 'routes',
-'type' => 'type',
-'vehicle' => 'vehicle'    ];
+        'language' => 'language',
+        'occupancy' => 'occupancy',
+        'routes' => 'routes',
+        'type' => 'type',
+        'vehicle' => 'vehicle'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -118,11 +125,13 @@ class AvailabilityRoutesRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'category' => 'setCategory',
-'language' => 'setLanguage',
-'occupancy' => 'setOccupancy',
-'routes' => 'setRoutes',
-'type' => 'setType',
-'vehicle' => 'setVehicle'    ];
+        'language' => 'setLanguage',
+        'occupancy' => 'setOccupancy',
+        'routes' => 'setRoutes',
+        'type' => 'setType',
+        'vehicle' => 'setVehicle'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -131,11 +140,13 @@ class AvailabilityRoutesRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'category' => 'getCategory',
-'language' => 'getLanguage',
-'occupancy' => 'getOccupancy',
-'routes' => 'getRoutes',
-'type' => 'getType',
-'vehicle' => 'getVehicle'    ];
+        'language' => 'getLanguage',
+        'occupancy' => 'getOccupancy',
+        'routes' => 'getRoutes',
+        'type' => 'getType',
+        'vehicle' => 'getVehicle'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -178,7 +189,7 @@ class AvailabilityRoutesRequest implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

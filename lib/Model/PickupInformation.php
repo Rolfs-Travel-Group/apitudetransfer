@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PickupInformation
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * PickupInformation Class Doc Comment
@@ -58,10 +59,12 @@ class PickupInformation implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'date' => 'string',
-'from' => '\Swagger\Client\Model\TransferPoint',
-'pickup' => '\Swagger\Client\Model\Pickup',
-'time' => 'string',
-'to' => '\Swagger\Client\Model\TransferPoint'    ];
+        'from' => '\Swagger\Client\Model\TransferPoint',
+        'pickup' => '\Swagger\Client\Model\Pickup',
+        'time' => 'string',
+        'to' => '\Swagger\Client\Model\TransferPoint'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -70,10 +73,12 @@ class PickupInformation implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'date' => null,
-'from' => null,
-'pickup' => null,
-'time' => null,
-'to' => null    ];
+        'from' => null,
+        'pickup' => null,
+        'time' => null,
+        'to' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -103,10 +108,12 @@ class PickupInformation implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'date' => 'date',
-'from' => 'from',
-'pickup' => 'pickup',
-'time' => 'time',
-'to' => 'to'    ];
+        'from' => 'from',
+        'pickup' => 'pickup',
+        'time' => 'time',
+        'to' => 'to'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -115,10 +122,12 @@ class PickupInformation implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'date' => 'setDate',
-'from' => 'setFrom',
-'pickup' => 'setPickup',
-'time' => 'setTime',
-'to' => 'setTo'    ];
+        'from' => 'setFrom',
+        'pickup' => 'setPickup',
+        'time' => 'setTime',
+        'to' => 'setTo'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -127,10 +136,12 @@ class PickupInformation implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'date' => 'getDate',
-'from' => 'getFrom',
-'pickup' => 'getPickup',
-'time' => 'getTime',
-'to' => 'getTo'    ];
+        'from' => 'getFrom',
+        'pickup' => 'getPickup',
+        'time' => 'getTime',
+        'to' => 'getTo'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -173,7 +184,7 @@ class PickupInformation implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

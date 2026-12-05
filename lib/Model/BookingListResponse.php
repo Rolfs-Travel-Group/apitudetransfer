@@ -1,4 +1,5 @@
 <?php
+
 /**
  * BookingListResponse
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * BookingListResponse Class Doc Comment
@@ -57,7 +58,9 @@ class BookingListResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'bookings' => '\Swagger\Client\Model\Booking[]'    ];
+        'bookings' => '\Swagger\Client\Model\Booking[]'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -65,7 +68,9 @@ class BookingListResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'bookings' => null    ];
+        'bookings' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -94,7 +99,9 @@ class BookingListResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'bookings' => 'bookings'    ];
+        'bookings' => 'bookings'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -102,7 +109,9 @@ class BookingListResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'bookings' => 'setBookings'    ];
+        'bookings' => 'setBookings'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -110,7 +119,9 @@ class BookingListResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'bookings' => 'getBookings'    ];
+        'bookings' => 'getBookings'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -153,7 +164,7 @@ class BookingListResponse implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

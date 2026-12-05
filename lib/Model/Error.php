@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Error
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Error Class Doc Comment
@@ -58,14 +59,16 @@ class Error implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'code' => 'string',
-'date_time' => 'string',
-'description' => 'string',
-'field_errors' => '\Swagger\Client\Model\FieldError[]',
-'is_bad_request' => 'bool',
-'message' => 'string',
-'nested_error' => '\Swagger\Client\Model\Error',
-'service_name' => 'string',
-'trace_id' => 'string'    ];
+        'date_time' => 'string',
+        'description' => 'string',
+        'field_errors' => '\Swagger\Client\Model\FieldError[]',
+        'is_bad_request' => 'bool',
+        'message' => 'string',
+        'nested_error' => '\Swagger\Client\Model\Error',
+        'service_name' => 'string',
+        'trace_id' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -74,14 +77,16 @@ class Error implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'code' => null,
-'date_time' => null,
-'description' => null,
-'field_errors' => null,
-'is_bad_request' => null,
-'message' => null,
-'nested_error' => null,
-'service_name' => null,
-'trace_id' => null    ];
+        'date_time' => null,
+        'description' => null,
+        'field_errors' => null,
+        'is_bad_request' => null,
+        'message' => null,
+        'nested_error' => null,
+        'service_name' => null,
+        'trace_id' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -111,14 +116,16 @@ class Error implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'code' => 'code',
-'date_time' => 'dateTime',
-'description' => 'description',
-'field_errors' => 'fieldErrors',
-'is_bad_request' => 'isBadRequest',
-'message' => 'message',
-'nested_error' => 'nestedError',
-'service_name' => 'serviceName',
-'trace_id' => 'traceId'    ];
+        'date_time' => 'dateTime',
+        'description' => 'description',
+        'field_errors' => 'fieldErrors',
+        'is_bad_request' => 'isBadRequest',
+        'message' => 'message',
+        'nested_error' => 'nestedError',
+        'service_name' => 'serviceName',
+        'trace_id' => 'traceId'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -127,14 +134,16 @@ class Error implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'code' => 'setCode',
-'date_time' => 'setDateTime',
-'description' => 'setDescription',
-'field_errors' => 'setFieldErrors',
-'is_bad_request' => 'setIsBadRequest',
-'message' => 'setMessage',
-'nested_error' => 'setNestedError',
-'service_name' => 'setServiceName',
-'trace_id' => 'setTraceId'    ];
+        'date_time' => 'setDateTime',
+        'description' => 'setDescription',
+        'field_errors' => 'setFieldErrors',
+        'is_bad_request' => 'setIsBadRequest',
+        'message' => 'setMessage',
+        'nested_error' => 'setNestedError',
+        'service_name' => 'setServiceName',
+        'trace_id' => 'setTraceId'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -143,14 +152,16 @@ class Error implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'code' => 'getCode',
-'date_time' => 'getDateTime',
-'description' => 'getDescription',
-'field_errors' => 'getFieldErrors',
-'is_bad_request' => 'getIsBadRequest',
-'message' => 'getMessage',
-'nested_error' => 'getNestedError',
-'service_name' => 'getServiceName',
-'trace_id' => 'getTraceId'    ];
+        'date_time' => 'getDateTime',
+        'description' => 'getDescription',
+        'field_errors' => 'getFieldErrors',
+        'is_bad_request' => 'getIsBadRequest',
+        'message' => 'getMessage',
+        'nested_error' => 'getNestedError',
+        'service_name' => 'getServiceName',
+        'trace_id' => 'getTraceId'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -193,7 +204,7 @@ class Error implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

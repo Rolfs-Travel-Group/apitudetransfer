@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Route
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Route Class Doc Comment
@@ -58,11 +59,13 @@ class Route implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'date' => 'string',
-'error' => '\Swagger\Client\Model\Error',
-'id' => 'string',
-'services' => '\Swagger\Client\Model\TransferServiceAvail[]',
-'time' => 'string',
-'unfiltered_total_count' => 'int'    ];
+        'error' => '\Swagger\Client\Model\Error',
+        'id' => 'string',
+        'services' => '\Swagger\Client\Model\TransferServiceAvail[]',
+        'time' => 'string',
+        'unfiltered_total_count' => 'int'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -71,11 +74,13 @@ class Route implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'date' => null,
-'error' => null,
-'id' => null,
-'services' => null,
-'time' => null,
-'unfiltered_total_count' => 'int32'    ];
+        'error' => null,
+        'id' => null,
+        'services' => null,
+        'time' => null,
+        'unfiltered_total_count' => 'int32'
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -105,11 +110,13 @@ class Route implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'date' => 'date',
-'error' => 'error',
-'id' => 'id',
-'services' => 'services',
-'time' => 'time',
-'unfiltered_total_count' => 'unfilteredTotalCount'    ];
+        'error' => 'error',
+        'id' => 'id',
+        'services' => 'services',
+        'time' => 'time',
+        'unfiltered_total_count' => 'unfilteredTotalCount'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -118,11 +125,13 @@ class Route implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'date' => 'setDate',
-'error' => 'setError',
-'id' => 'setId',
-'services' => 'setServices',
-'time' => 'setTime',
-'unfiltered_total_count' => 'setUnfilteredTotalCount'    ];
+        'error' => 'setError',
+        'id' => 'setId',
+        'services' => 'setServices',
+        'time' => 'setTime',
+        'unfiltered_total_count' => 'setUnfilteredTotalCount'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -131,11 +140,13 @@ class Route implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'date' => 'getDate',
-'error' => 'getError',
-'id' => 'getId',
-'services' => 'getServices',
-'time' => 'getTime',
-'unfiltered_total_count' => 'getUnfilteredTotalCount'    ];
+        'error' => 'getError',
+        'id' => 'getId',
+        'services' => 'getServices',
+        'time' => 'getTime',
+        'unfiltered_total_count' => 'getUnfilteredTotalCount'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -178,7 +189,7 @@ class Route implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

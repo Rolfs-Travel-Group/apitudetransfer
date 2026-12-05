@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConfirmRequest
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * ConfirmRequest Class Doc Comment
@@ -58,10 +59,12 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'client_reference' => 'string',
-'holder' => '\Swagger\Client\Model\Pax',
-'language' => 'string',
-'remark' => 'string',
-'transfers' => '\Swagger\Client\Model\TransferConfirm[]'    ];
+        'holder' => '\Swagger\Client\Model\Pax',
+        'language' => 'string',
+        'remark' => 'string',
+        'transfers' => '\Swagger\Client\Model\TransferConfirm[]'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -70,10 +73,12 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'client_reference' => null,
-'holder' => null,
-'language' => null,
-'remark' => null,
-'transfers' => null    ];
+        'holder' => null,
+        'language' => null,
+        'remark' => null,
+        'transfers' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -103,10 +108,12 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'client_reference' => 'clientReference',
-'holder' => 'holder',
-'language' => 'language',
-'remark' => 'remark',
-'transfers' => 'transfers'    ];
+        'holder' => 'holder',
+        'language' => 'language',
+        'remark' => 'remark',
+        'transfers' => 'transfers'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -115,10 +122,12 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'client_reference' => 'setClientReference',
-'holder' => 'setHolder',
-'language' => 'setLanguage',
-'remark' => 'setRemark',
-'transfers' => 'setTransfers'    ];
+        'holder' => 'setHolder',
+        'language' => 'setLanguage',
+        'remark' => 'setRemark',
+        'transfers' => 'setTransfers'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -127,10 +136,12 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'client_reference' => 'getClientReference',
-'holder' => 'getHolder',
-'language' => 'getLanguage',
-'remark' => 'getRemark',
-'transfers' => 'getTransfers'    ];
+        'holder' => 'getHolder',
+        'language' => 'getLanguage',
+        'remark' => 'getRemark',
+        'transfers' => 'getTransfers'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -173,7 +184,7 @@ class ConfirmRequest implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

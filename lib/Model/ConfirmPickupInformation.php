@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConfirmPickupInformation
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * ConfirmPickupInformation Class Doc Comment
@@ -58,10 +59,12 @@ class ConfirmPickupInformation implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'address' => 'string',
-'country' => 'string',
-'name' => 'string',
-'town' => 'string',
-'zip' => 'string'    ];
+        'country' => 'string',
+        'name' => 'string',
+        'town' => 'string',
+        'zip' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -70,10 +73,12 @@ class ConfirmPickupInformation implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'address' => null,
-'country' => null,
-'name' => null,
-'town' => null,
-'zip' => null    ];
+        'country' => null,
+        'name' => null,
+        'town' => null,
+        'zip' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -103,10 +108,12 @@ class ConfirmPickupInformation implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'address' => 'address',
-'country' => 'country',
-'name' => 'name',
-'town' => 'town',
-'zip' => 'zip'    ];
+        'country' => 'country',
+        'name' => 'name',
+        'town' => 'town',
+        'zip' => 'zip'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -115,10 +122,12 @@ class ConfirmPickupInformation implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'address' => 'setAddress',
-'country' => 'setCountry',
-'name' => 'setName',
-'town' => 'setTown',
-'zip' => 'setZip'    ];
+        'country' => 'setCountry',
+        'name' => 'setName',
+        'town' => 'setTown',
+        'zip' => 'setZip'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -127,10 +136,12 @@ class ConfirmPickupInformation implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'address' => 'getAddress',
-'country' => 'getCountry',
-'name' => 'getName',
-'town' => 'getTown',
-'zip' => 'getZip'    ];
+        'country' => 'getCountry',
+        'name' => 'getName',
+        'town' => 'getTown',
+        'zip' => 'getZip'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -173,7 +184,7 @@ class ConfirmPickupInformation implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

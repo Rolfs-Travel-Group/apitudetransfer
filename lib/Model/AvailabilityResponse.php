@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AvailabilityResponse
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * AvailabilityResponse Class Doc Comment
@@ -58,7 +59,9 @@ class AvailabilityResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'search' => '\Swagger\Client\Model\AvailabilityRequest',
-'services' => '\Swagger\Client\Model\TransferServiceAvail[]'    ];
+        'services' => '\Swagger\Client\Model\TransferServiceAvail[]'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class AvailabilityResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'search' => null,
-'services' => null    ];
+        'services' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class AvailabilityResponse implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'search' => 'search',
-'services' => 'services'    ];
+        'services' => 'services'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class AvailabilityResponse implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'search' => 'setSearch',
-'services' => 'setServices'    ];
+        'services' => 'setServices'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class AvailabilityResponse implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'search' => 'getSearch',
-'services' => 'getServices'    ];
+        'services' => 'getServices'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class AvailabilityResponse implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

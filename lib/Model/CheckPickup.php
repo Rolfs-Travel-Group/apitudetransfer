@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CheckPickup
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * CheckPickup Class Doc Comment
@@ -58,8 +59,10 @@ class CheckPickup implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'hours_before_consulting' => 'int',
-'must_check_pickup_time' => 'bool',
-'url' => 'string'    ];
+        'must_check_pickup_time' => 'bool',
+        'url' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class CheckPickup implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'hours_before_consulting' => 'int32',
-'must_check_pickup_time' => null,
-'url' => null    ];
+        'must_check_pickup_time' => null,
+        'url' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class CheckPickup implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'hours_before_consulting' => 'hoursBeforeConsulting',
-'must_check_pickup_time' => 'mustCheckPickupTime',
-'url' => 'url'    ];
+        'must_check_pickup_time' => 'mustCheckPickupTime',
+        'url' => 'url'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class CheckPickup implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'hours_before_consulting' => 'setHoursBeforeConsulting',
-'must_check_pickup_time' => 'setMustCheckPickupTime',
-'url' => 'setUrl'    ];
+        'must_check_pickup_time' => 'setMustCheckPickupTime',
+        'url' => 'setUrl'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class CheckPickup implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'hours_before_consulting' => 'getHoursBeforeConsulting',
-'must_check_pickup_time' => 'getMustCheckPickupTime',
-'url' => 'getUrl'    ];
+        'must_check_pickup_time' => 'getMustCheckPickupTime',
+        'url' => 'getUrl'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -163,7 +174,7 @@ class CheckPickup implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

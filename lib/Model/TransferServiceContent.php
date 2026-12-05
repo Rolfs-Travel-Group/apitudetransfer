@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferServiceContent
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferServiceContent Class Doc Comment
@@ -58,12 +59,14 @@ class TransferServiceContent implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'category' => '\Swagger\Client\Model\Category',
-'customer_transfer_time_info' => '\Swagger\Client\Model\TransferTimeInfo[]',
-'images' => '\Swagger\Client\Model\Image[]',
-'supplier_transfer_time_info' => '\Swagger\Client\Model\TransferTimeInfo[]',
-'transfer_detail_info' => '\Swagger\Client\Model\TransferDetailInfo[]',
-'transfer_remarks' => '\Swagger\Client\Model\TransferRemarks[]',
-'vehicle' => '\Swagger\Client\Model\Vehicle'    ];
+        'customer_transfer_time_info' => '\Swagger\Client\Model\TransferTimeInfo[]',
+        'images' => '\Swagger\Client\Model\Image[]',
+        'supplier_transfer_time_info' => '\Swagger\Client\Model\TransferTimeInfo[]',
+        'transfer_detail_info' => '\Swagger\Client\Model\TransferDetailInfo[]',
+        'transfer_remarks' => '\Swagger\Client\Model\TransferRemarks[]',
+        'vehicle' => '\Swagger\Client\Model\Vehicle'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -72,12 +75,14 @@ class TransferServiceContent implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'category' => null,
-'customer_transfer_time_info' => null,
-'images' => null,
-'supplier_transfer_time_info' => null,
-'transfer_detail_info' => null,
-'transfer_remarks' => null,
-'vehicle' => null    ];
+        'customer_transfer_time_info' => null,
+        'images' => null,
+        'supplier_transfer_time_info' => null,
+        'transfer_detail_info' => null,
+        'transfer_remarks' => null,
+        'vehicle' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -107,12 +112,14 @@ class TransferServiceContent implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'category' => 'category',
-'customer_transfer_time_info' => 'customerTransferTimeInfo',
-'images' => 'images',
-'supplier_transfer_time_info' => 'supplierTransferTimeInfo',
-'transfer_detail_info' => 'transferDetailInfo',
-'transfer_remarks' => 'transferRemarks',
-'vehicle' => 'vehicle'    ];
+        'customer_transfer_time_info' => 'customerTransferTimeInfo',
+        'images' => 'images',
+        'supplier_transfer_time_info' => 'supplierTransferTimeInfo',
+        'transfer_detail_info' => 'transferDetailInfo',
+        'transfer_remarks' => 'transferRemarks',
+        'vehicle' => 'vehicle'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -121,12 +128,14 @@ class TransferServiceContent implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'category' => 'setCategory',
-'customer_transfer_time_info' => 'setCustomerTransferTimeInfo',
-'images' => 'setImages',
-'supplier_transfer_time_info' => 'setSupplierTransferTimeInfo',
-'transfer_detail_info' => 'setTransferDetailInfo',
-'transfer_remarks' => 'setTransferRemarks',
-'vehicle' => 'setVehicle'    ];
+        'customer_transfer_time_info' => 'setCustomerTransferTimeInfo',
+        'images' => 'setImages',
+        'supplier_transfer_time_info' => 'setSupplierTransferTimeInfo',
+        'transfer_detail_info' => 'setTransferDetailInfo',
+        'transfer_remarks' => 'setTransferRemarks',
+        'vehicle' => 'setVehicle'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -135,12 +144,14 @@ class TransferServiceContent implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'category' => 'getCategory',
-'customer_transfer_time_info' => 'getCustomerTransferTimeInfo',
-'images' => 'getImages',
-'supplier_transfer_time_info' => 'getSupplierTransferTimeInfo',
-'transfer_detail_info' => 'getTransferDetailInfo',
-'transfer_remarks' => 'getTransferRemarks',
-'vehicle' => 'getVehicle'    ];
+        'customer_transfer_time_info' => 'getCustomerTransferTimeInfo',
+        'images' => 'getImages',
+        'supplier_transfer_time_info' => 'getSupplierTransferTimeInfo',
+        'transfer_detail_info' => 'getTransferDetailInfo',
+        'transfer_remarks' => 'getTransferRemarks',
+        'vehicle' => 'getVehicle'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -183,7 +194,7 @@ class TransferServiceContent implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

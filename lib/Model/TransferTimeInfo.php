@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferTimeInfo
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferTimeInfo Class Doc Comment
@@ -58,8 +59,10 @@ class TransferTimeInfo implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'metric' => 'string',
-'type' => 'string',
-'value' => 'int'    ];
+        'type' => 'string',
+        'value' => 'int'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class TransferTimeInfo implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'metric' => null,
-'type' => null,
-'value' => 'int32'    ];
+        'type' => null,
+        'value' => 'int32'
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class TransferTimeInfo implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'metric' => 'metric',
-'type' => 'type',
-'value' => 'value'    ];
+        'type' => 'type',
+        'value' => 'value'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class TransferTimeInfo implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'metric' => 'setMetric',
-'type' => 'setType',
-'value' => 'setValue'    ];
+        'type' => 'setType',
+        'value' => 'setValue'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class TransferTimeInfo implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'metric' => 'getMetric',
-'type' => 'getType',
-'value' => 'getValue'    ];
+        'type' => 'getType',
+        'value' => 'getValue'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,

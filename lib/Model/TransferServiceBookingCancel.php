@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferServiceBookingCancel
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferServiceBookingCancel Class Doc Comment
@@ -58,14 +59,16 @@ class TransferServiceBookingCancel implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'category' => '\Swagger\Client\Model\Category',
-'factsheet_id' => 'int',
-'id' => 'int',
-'paxes' => '\Swagger\Client\Model\Pax[]',
-'pickup_information' => '\Swagger\Client\Model\PickupInformation',
-'price' => '\Swagger\Client\Model\Price',
-'status' => 'string',
-'transfer_type' => 'string',
-'vehicle' => '\Swagger\Client\Model\Vehicle'    ];
+        'factsheet_id' => 'int',
+        'id' => 'int',
+        'paxes' => '\Swagger\Client\Model\Pax[]',
+        'pickup_information' => '\Swagger\Client\Model\PickupInformation',
+        'price' => '\Swagger\Client\Model\Price',
+        'status' => 'string',
+        'transfer_type' => 'string',
+        'vehicle' => '\Swagger\Client\Model\Vehicle'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -74,14 +77,16 @@ class TransferServiceBookingCancel implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'category' => null,
-'factsheet_id' => 'int32',
-'id' => 'int32',
-'paxes' => null,
-'pickup_information' => null,
-'price' => null,
-'status' => null,
-'transfer_type' => null,
-'vehicle' => null    ];
+        'factsheet_id' => 'int32',
+        'id' => 'int32',
+        'paxes' => null,
+        'pickup_information' => null,
+        'price' => null,
+        'status' => null,
+        'transfer_type' => null,
+        'vehicle' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -111,14 +116,16 @@ class TransferServiceBookingCancel implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'category' => 'category',
-'factsheet_id' => 'factsheetId',
-'id' => 'id',
-'paxes' => 'paxes',
-'pickup_information' => 'pickupInformation',
-'price' => 'price',
-'status' => 'status',
-'transfer_type' => 'transferType',
-'vehicle' => 'vehicle'    ];
+        'factsheet_id' => 'factsheetId',
+        'id' => 'id',
+        'paxes' => 'paxes',
+        'pickup_information' => 'pickupInformation',
+        'price' => 'price',
+        'status' => 'status',
+        'transfer_type' => 'transferType',
+        'vehicle' => 'vehicle'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -127,14 +134,16 @@ class TransferServiceBookingCancel implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'category' => 'setCategory',
-'factsheet_id' => 'setFactsheetId',
-'id' => 'setId',
-'paxes' => 'setPaxes',
-'pickup_information' => 'setPickupInformation',
-'price' => 'setPrice',
-'status' => 'setStatus',
-'transfer_type' => 'setTransferType',
-'vehicle' => 'setVehicle'    ];
+        'factsheet_id' => 'setFactsheetId',
+        'id' => 'setId',
+        'paxes' => 'setPaxes',
+        'pickup_information' => 'setPickupInformation',
+        'price' => 'setPrice',
+        'status' => 'setStatus',
+        'transfer_type' => 'setTransferType',
+        'vehicle' => 'setVehicle'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -143,14 +152,16 @@ class TransferServiceBookingCancel implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'category' => 'getCategory',
-'factsheet_id' => 'getFactsheetId',
-'id' => 'getId',
-'paxes' => 'getPaxes',
-'pickup_information' => 'getPickupInformation',
-'price' => 'getPrice',
-'status' => 'getStatus',
-'transfer_type' => 'getTransferType',
-'vehicle' => 'getVehicle'    ];
+        'factsheet_id' => 'getFactsheetId',
+        'id' => 'getId',
+        'paxes' => 'getPaxes',
+        'pickup_information' => 'getPickupInformation',
+        'price' => 'getPrice',
+        'status' => 'getStatus',
+        'transfer_type' => 'getTransferType',
+        'vehicle' => 'getVehicle'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -194,10 +205,10 @@ class TransferServiceBookingCancel implements ModelInterface, ArrayAccess
     }
 
     const STATUS_CONFIRMED = 'CONFIRMED';
-const STATUS_CANCELLED = 'CANCELLED';
-const STATUS_MODIFIED = 'MODIFIED';
-const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
-const TRANSFER_TYPE_SHARED = 'SHARED';
+    const STATUS_CANCELLED = 'CANCELLED';
+    const STATUS_MODIFIED = 'MODIFIED';
+    const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
+    const TRANSFER_TYPE_SHARED = 'SHARED';
 
     /**
      * Gets allowable values of the enum
@@ -208,8 +219,10 @@ const TRANSFER_TYPE_SHARED = 'SHARED';
     {
         return [
             self::STATUS_CONFIRMED,
-self::STATUS_CANCELLED,
-self::STATUS_MODIFIED,        ];
+            self::STATUS_CANCELLED,
+            self::STATUS_MODIFIED,
+
+        ];
     }
     /**
      * Gets allowable values of the enum
@@ -220,7 +233,9 @@ self::STATUS_MODIFIED,        ];
     {
         return [
             self::TRANSFER_TYPE__PRIVATE,
-self::TRANSFER_TYPE_SHARED,        ];
+            self::TRANSFER_TYPE_SHARED,
+
+        ];
     }
 
     /**

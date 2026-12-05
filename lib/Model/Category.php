@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Category
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Category Class Doc Comment
@@ -58,7 +59,9 @@ class Category implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'code' => 'string',
-'name' => 'string'    ];
+        'name' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class Category implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'code' => null,
-'name' => null    ];
+        'name' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class Category implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'code' => 'code',
-'name' => 'name'    ];
+        'name' => 'name'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class Category implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'code' => 'setCode',
-'name' => 'setName'    ];
+        'name' => 'setName'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class Category implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'code' => 'getCode',
-'name' => 'getName'    ];
+        'name' => 'getName'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class Category implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

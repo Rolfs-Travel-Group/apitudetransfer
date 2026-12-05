@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferDetailInfo
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferDetailInfo Class Doc Comment
@@ -179,7 +180,7 @@ class TransferDetailInfo implements ModelInterface, ArrayAccess
     }
 
     const TYPE_GENERAL_INFO = 'GENERAL_INFO';
-const TYPE_GENERIC_GUIDELINES = 'GENERIC_GUIDELINES';
+    const TYPE_GENERIC_GUIDELINES = 'GENERIC_GUIDELINES';
 
     /**
      * Gets allowable values of the enum
@@ -190,7 +191,9 @@ const TYPE_GENERIC_GUIDELINES = 'GENERIC_GUIDELINES';
     {
         return [
             self::TYPE_GENERAL_INFO,
-self::TYPE_GENERIC_GUIDELINES,        ];
+            self::TYPE_GENERIC_GUIDELINES,
+
+        ];
     }
 
     /**

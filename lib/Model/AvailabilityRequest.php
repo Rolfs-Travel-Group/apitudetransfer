@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AvailabilityRequest
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * AvailabilityRequest Class Doc Comment
@@ -58,11 +59,13 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'come_back' => '\Swagger\Client\Model\TransferDateTime',
-'departure' => '\Swagger\Client\Model\TransferDateTime',
-'from' => '\Swagger\Client\Model\TransferPoint',
-'language' => 'string',
-'occupancy' => '\Swagger\Client\Model\Occupancy',
-'to' => '\Swagger\Client\Model\TransferPoint'    ];
+        'departure' => '\Swagger\Client\Model\TransferDateTime',
+        'from' => '\Swagger\Client\Model\TransferPoint',
+        'language' => 'string',
+        'occupancy' => '\Swagger\Client\Model\Occupancy',
+        'to' => '\Swagger\Client\Model\TransferPoint'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -71,11 +74,13 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'come_back' => null,
-'departure' => null,
-'from' => null,
-'language' => null,
-'occupancy' => null,
-'to' => null    ];
+        'departure' => null,
+        'from' => null,
+        'language' => null,
+        'occupancy' => null,
+        'to' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -105,11 +110,13 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'come_back' => 'comeBack',
-'departure' => 'departure',
-'from' => 'from',
-'language' => 'language',
-'occupancy' => 'occupancy',
-'to' => 'to'    ];
+        'departure' => 'departure',
+        'from' => 'from',
+        'language' => 'language',
+        'occupancy' => 'occupancy',
+        'to' => 'to'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -118,11 +125,13 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'come_back' => 'setComeBack',
-'departure' => 'setDeparture',
-'from' => 'setFrom',
-'language' => 'setLanguage',
-'occupancy' => 'setOccupancy',
-'to' => 'setTo'    ];
+        'departure' => 'setDeparture',
+        'from' => 'setFrom',
+        'language' => 'setLanguage',
+        'occupancy' => 'setOccupancy',
+        'to' => 'setTo'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -131,11 +140,13 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'come_back' => 'getComeBack',
-'departure' => 'getDeparture',
-'from' => 'getFrom',
-'language' => 'getLanguage',
-'occupancy' => 'getOccupancy',
-'to' => 'getTo'    ];
+        'departure' => 'getDeparture',
+        'from' => 'getFrom',
+        'language' => 'getLanguage',
+        'occupancy' => 'getOccupancy',
+        'to' => 'getTo'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -178,7 +189,7 @@ class AvailabilityRequest implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

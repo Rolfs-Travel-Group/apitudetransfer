@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferDateTime
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferDateTime Class Doc Comment
@@ -58,7 +59,9 @@ class TransferDateTime implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'date' => 'string',
-'time' => 'string'    ];
+        'time' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class TransferDateTime implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'date' => null,
-'time' => null    ];
+        'time' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class TransferDateTime implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'date' => 'date',
-'time' => 'time'    ];
+        'time' => 'time'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class TransferDateTime implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'date' => 'setDate',
-'time' => 'setTime'    ];
+        'time' => 'setTime'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class TransferDateTime implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'date' => 'getDate',
-'time' => 'getTime'    ];
+        'time' => 'getTime'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class TransferDateTime implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferConfirm
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferConfirm Class Doc Comment
@@ -58,10 +59,12 @@ class TransferConfirm implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'detail' => '\Swagger\Client\Model\Detail',
-'dropoff_information' => '\Swagger\Client\Model\DropoffInformation',
-'pickup_information' => '\Swagger\Client\Model\ConfirmPickupInformation',
-'rate_key' => 'string',
-'transfer_details' => '\Swagger\Client\Model\TransferDetail[]'    ];
+        'dropoff_information' => '\Swagger\Client\Model\DropoffInformation',
+        'pickup_information' => '\Swagger\Client\Model\ConfirmPickupInformation',
+        'rate_key' => 'string',
+        'transfer_details' => '\Swagger\Client\Model\TransferDetail[]'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -70,10 +73,12 @@ class TransferConfirm implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'detail' => null,
-'dropoff_information' => null,
-'pickup_information' => null,
-'rate_key' => null,
-'transfer_details' => null    ];
+        'dropoff_information' => null,
+        'pickup_information' => null,
+        'rate_key' => null,
+        'transfer_details' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -103,10 +108,12 @@ class TransferConfirm implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'detail' => 'detail',
-'dropoff_information' => 'dropoffInformation',
-'pickup_information' => 'pickupInformation',
-'rate_key' => 'rateKey',
-'transfer_details' => 'transferDetails'    ];
+        'dropoff_information' => 'dropoffInformation',
+        'pickup_information' => 'pickupInformation',
+        'rate_key' => 'rateKey',
+        'transfer_details' => 'transferDetails'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -115,10 +122,12 @@ class TransferConfirm implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'detail' => 'setDetail',
-'dropoff_information' => 'setDropoffInformation',
-'pickup_information' => 'setPickupInformation',
-'rate_key' => 'setRateKey',
-'transfer_details' => 'setTransferDetails'    ];
+        'dropoff_information' => 'setDropoffInformation',
+        'pickup_information' => 'setPickupInformation',
+        'rate_key' => 'setRateKey',
+        'transfer_details' => 'setTransferDetails'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -127,10 +136,12 @@ class TransferConfirm implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'detail' => 'getDetail',
-'dropoff_information' => 'getDropoffInformation',
-'pickup_information' => 'getPickupInformation',
-'rate_key' => 'getRateKey',
-'transfer_details' => 'getTransferDetails'    ];
+        'dropoff_information' => 'getDropoffInformation',
+        'pickup_information' => 'getPickupInformation',
+        'rate_key' => 'getRateKey',
+        'transfer_details' => 'getTransferDetails'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -173,7 +184,7 @@ class TransferConfirm implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

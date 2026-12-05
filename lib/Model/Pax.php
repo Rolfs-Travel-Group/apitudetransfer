@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Pax
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Pax Class Doc Comment
@@ -58,10 +59,12 @@ class Pax implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'email' => 'string',
-'name' => 'string',
-'phone' => 'string',
-'surname' => 'string',
-'type' => 'string'    ];
+        'name' => 'string',
+        'phone' => 'string',
+        'surname' => 'string',
+        'type' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -70,10 +73,12 @@ class Pax implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'email' => null,
-'name' => null,
-'phone' => null,
-'surname' => null,
-'type' => null    ];
+        'name' => null,
+        'phone' => null,
+        'surname' => null,
+        'type' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -103,10 +108,12 @@ class Pax implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'email' => 'email',
-'name' => 'name',
-'phone' => 'phone',
-'surname' => 'surname',
-'type' => 'type'    ];
+        'name' => 'name',
+        'phone' => 'phone',
+        'surname' => 'surname',
+        'type' => 'type'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -115,10 +122,12 @@ class Pax implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'email' => 'setEmail',
-'name' => 'setName',
-'phone' => 'setPhone',
-'surname' => 'setSurname',
-'type' => 'setType'    ];
+        'name' => 'setName',
+        'phone' => 'setPhone',
+        'surname' => 'setSurname',
+        'type' => 'setType'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -127,10 +136,12 @@ class Pax implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'email' => 'getEmail',
-'name' => 'getName',
-'phone' => 'getPhone',
-'surname' => 'getSurname',
-'type' => 'getType'    ];
+        'name' => 'getName',
+        'phone' => 'getPhone',
+        'surname' => 'getSurname',
+        'type' => 'getType'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -174,8 +185,8 @@ class Pax implements ModelInterface, ArrayAccess
     }
 
     const TYPE_ADULT = 'ADULT';
-const TYPE_CHILD = 'CHILD';
-const TYPE_INFANT = 'INFANT';
+    const TYPE_CHILD = 'CHILD';
+    const TYPE_INFANT = 'INFANT';
 
     /**
      * Gets allowable values of the enum
@@ -186,8 +197,10 @@ const TYPE_INFANT = 'INFANT';
     {
         return [
             self::TYPE_ADULT,
-self::TYPE_CHILD,
-self::TYPE_INFANT,        ];
+            self::TYPE_CHILD,
+            self::TYPE_INFANT,
+
+        ];
     }
 
     /**

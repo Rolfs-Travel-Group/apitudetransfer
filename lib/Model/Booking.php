@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Booking
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Booking Class Doc Comment
@@ -58,21 +59,23 @@ class Booking implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'booking_file_id' => 'string',
-'client_reference' => 'string',
-'creation_date' => 'string',
-'currency' => 'string',
-'holder' => '\Swagger\Client\Model\Pax',
-'invoice_company' => '\Swagger\Client\Model\InvoiceCompany',
-'links' => '\Swagger\Client\Model\Link[]',
-'modifications_policies' => '\Swagger\Client\Model\ModificationsPolicies',
-'pending_amount' => 'float',
-'reference' => 'string',
-'remark' => 'string',
-'status' => 'string',
-'supplier' => '\Swagger\Client\Model\InvoiceCompany',
-'total_amount' => 'float',
-'total_net_amount' => 'float',
-'transfers' => '\Swagger\Client\Model\TransferServiceBookingCancel[]'    ];
+        'client_reference' => 'string',
+        'creation_date' => 'string',
+        'currency' => 'string',
+        'holder' => '\Swagger\Client\Model\Pax',
+        'invoice_company' => '\Swagger\Client\Model\InvoiceCompany',
+        'links' => '\Swagger\Client\Model\Link[]',
+        'modifications_policies' => '\Swagger\Client\Model\ModificationsPolicies',
+        'pending_amount' => 'float',
+        'reference' => 'string',
+        'remark' => 'string',
+        'status' => 'string',
+        'supplier' => '\Swagger\Client\Model\InvoiceCompany',
+        'total_amount' => 'float',
+        'total_net_amount' => 'float',
+        'transfers' => '\Swagger\Client\Model\TransferServiceBookingCancel[]'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -81,21 +84,23 @@ class Booking implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'booking_file_id' => null,
-'client_reference' => null,
-'creation_date' => null,
-'currency' => null,
-'holder' => null,
-'invoice_company' => null,
-'links' => null,
-'modifications_policies' => null,
-'pending_amount' => null,
-'reference' => null,
-'remark' => null,
-'status' => null,
-'supplier' => null,
-'total_amount' => null,
-'total_net_amount' => null,
-'transfers' => null    ];
+        'client_reference' => null,
+        'creation_date' => null,
+        'currency' => null,
+        'holder' => null,
+        'invoice_company' => null,
+        'links' => null,
+        'modifications_policies' => null,
+        'pending_amount' => null,
+        'reference' => null,
+        'remark' => null,
+        'status' => null,
+        'supplier' => null,
+        'total_amount' => null,
+        'total_net_amount' => null,
+        'transfers' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -125,21 +130,23 @@ class Booking implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'booking_file_id' => 'bookingFileId',
-'client_reference' => 'clientReference',
-'creation_date' => 'creationDate',
-'currency' => 'currency',
-'holder' => 'holder',
-'invoice_company' => 'invoiceCompany',
-'links' => 'links',
-'modifications_policies' => 'modificationsPolicies',
-'pending_amount' => 'pendingAmount',
-'reference' => 'reference',
-'remark' => 'remark',
-'status' => 'status',
-'supplier' => 'supplier',
-'total_amount' => 'totalAmount',
-'total_net_amount' => 'totalNetAmount',
-'transfers' => 'transfers'    ];
+        'client_reference' => 'clientReference',
+        'creation_date' => 'creationDate',
+        'currency' => 'currency',
+        'holder' => 'holder',
+        'invoice_company' => 'invoiceCompany',
+        'links' => 'links',
+        'modifications_policies' => 'modificationsPolicies',
+        'pending_amount' => 'pendingAmount',
+        'reference' => 'reference',
+        'remark' => 'remark',
+        'status' => 'status',
+        'supplier' => 'supplier',
+        'total_amount' => 'totalAmount',
+        'total_net_amount' => 'totalNetAmount',
+        'transfers' => 'transfers'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -148,21 +155,23 @@ class Booking implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'booking_file_id' => 'setBookingFileId',
-'client_reference' => 'setClientReference',
-'creation_date' => 'setCreationDate',
-'currency' => 'setCurrency',
-'holder' => 'setHolder',
-'invoice_company' => 'setInvoiceCompany',
-'links' => 'setLinks',
-'modifications_policies' => 'setModificationsPolicies',
-'pending_amount' => 'setPendingAmount',
-'reference' => 'setReference',
-'remark' => 'setRemark',
-'status' => 'setStatus',
-'supplier' => 'setSupplier',
-'total_amount' => 'setTotalAmount',
-'total_net_amount' => 'setTotalNetAmount',
-'transfers' => 'setTransfers'    ];
+        'client_reference' => 'setClientReference',
+        'creation_date' => 'setCreationDate',
+        'currency' => 'setCurrency',
+        'holder' => 'setHolder',
+        'invoice_company' => 'setInvoiceCompany',
+        'links' => 'setLinks',
+        'modifications_policies' => 'setModificationsPolicies',
+        'pending_amount' => 'setPendingAmount',
+        'reference' => 'setReference',
+        'remark' => 'setRemark',
+        'status' => 'setStatus',
+        'supplier' => 'setSupplier',
+        'total_amount' => 'setTotalAmount',
+        'total_net_amount' => 'setTotalNetAmount',
+        'transfers' => 'setTransfers'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -171,21 +180,23 @@ class Booking implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'booking_file_id' => 'getBookingFileId',
-'client_reference' => 'getClientReference',
-'creation_date' => 'getCreationDate',
-'currency' => 'getCurrency',
-'holder' => 'getHolder',
-'invoice_company' => 'getInvoiceCompany',
-'links' => 'getLinks',
-'modifications_policies' => 'getModificationsPolicies',
-'pending_amount' => 'getPendingAmount',
-'reference' => 'getReference',
-'remark' => 'getRemark',
-'status' => 'getStatus',
-'supplier' => 'getSupplier',
-'total_amount' => 'getTotalAmount',
-'total_net_amount' => 'getTotalNetAmount',
-'transfers' => 'getTransfers'    ];
+        'client_reference' => 'getClientReference',
+        'creation_date' => 'getCreationDate',
+        'currency' => 'getCurrency',
+        'holder' => 'getHolder',
+        'invoice_company' => 'getInvoiceCompany',
+        'links' => 'getLinks',
+        'modifications_policies' => 'getModificationsPolicies',
+        'pending_amount' => 'getPendingAmount',
+        'reference' => 'getReference',
+        'remark' => 'getRemark',
+        'status' => 'getStatus',
+        'supplier' => 'getSupplier',
+        'total_amount' => 'getTotalAmount',
+        'total_net_amount' => 'getTotalNetAmount',
+        'transfers' => 'getTransfers'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -229,8 +240,8 @@ class Booking implements ModelInterface, ArrayAccess
     }
 
     const STATUS_CONFIRMED = 'CONFIRMED';
-const STATUS_CANCELLED = 'CANCELLED';
-const STATUS_MODIFIED = 'MODIFIED';
+    const STATUS_CANCELLED = 'CANCELLED';
+    const STATUS_MODIFIED = 'MODIFIED';
 
     /**
      * Gets allowable values of the enum
@@ -241,8 +252,10 @@ const STATUS_MODIFIED = 'MODIFIED';
     {
         return [
             self::STATUS_CONFIRMED,
-self::STATUS_CANCELLED,
-self::STATUS_MODIFIED,        ];
+            self::STATUS_CANCELLED,
+            self::STATUS_MODIFIED,
+
+        ];
     }
 
     /**

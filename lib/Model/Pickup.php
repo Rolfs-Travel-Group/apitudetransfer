@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Pickup
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Pickup Class Doc Comment
@@ -58,17 +59,19 @@ class Pickup implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'address' => 'string',
-'altitude' => 'double',
-'check_pickup' => '\Swagger\Client\Model\CheckPickup',
-'description' => 'string',
-'image' => 'string',
-'latitude' => 'double',
-'longitude' => 'double',
-'number' => 'string',
-'pickup_id' => 'int',
-'stop_name' => 'string',
-'town' => 'string',
-'zip' => 'string'    ];
+        'altitude' => 'double',
+        'check_pickup' => '\Swagger\Client\Model\CheckPickup',
+        'description' => 'string',
+        'image' => 'string',
+        'latitude' => 'double',
+        'longitude' => 'double',
+        'number' => 'string',
+        'pickup_id' => 'int',
+        'stop_name' => 'string',
+        'town' => 'string',
+        'zip' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -77,17 +80,19 @@ class Pickup implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'address' => null,
-'altitude' => 'double',
-'check_pickup' => null,
-'description' => null,
-'image' => null,
-'latitude' => 'double',
-'longitude' => 'double',
-'number' => null,
-'pickup_id' => 'int64',
-'stop_name' => null,
-'town' => null,
-'zip' => null    ];
+        'altitude' => 'double',
+        'check_pickup' => null,
+        'description' => null,
+        'image' => null,
+        'latitude' => 'double',
+        'longitude' => 'double',
+        'number' => null,
+        'pickup_id' => 'int64',
+        'stop_name' => null,
+        'town' => null,
+        'zip' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -117,17 +122,19 @@ class Pickup implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'address' => 'address',
-'altitude' => 'altitude',
-'check_pickup' => 'checkPickup',
-'description' => 'description',
-'image' => 'image',
-'latitude' => 'latitude',
-'longitude' => 'longitude',
-'number' => 'number',
-'pickup_id' => 'pickupId',
-'stop_name' => 'stopName',
-'town' => 'town',
-'zip' => 'zip'    ];
+        'altitude' => 'altitude',
+        'check_pickup' => 'checkPickup',
+        'description' => 'description',
+        'image' => 'image',
+        'latitude' => 'latitude',
+        'longitude' => 'longitude',
+        'number' => 'number',
+        'pickup_id' => 'pickupId',
+        'stop_name' => 'stopName',
+        'town' => 'town',
+        'zip' => 'zip'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -136,17 +143,19 @@ class Pickup implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'address' => 'setAddress',
-'altitude' => 'setAltitude',
-'check_pickup' => 'setCheckPickup',
-'description' => 'setDescription',
-'image' => 'setImage',
-'latitude' => 'setLatitude',
-'longitude' => 'setLongitude',
-'number' => 'setNumber',
-'pickup_id' => 'setPickupId',
-'stop_name' => 'setStopName',
-'town' => 'setTown',
-'zip' => 'setZip'    ];
+        'altitude' => 'setAltitude',
+        'check_pickup' => 'setCheckPickup',
+        'description' => 'setDescription',
+        'image' => 'setImage',
+        'latitude' => 'setLatitude',
+        'longitude' => 'setLongitude',
+        'number' => 'setNumber',
+        'pickup_id' => 'setPickupId',
+        'stop_name' => 'setStopName',
+        'town' => 'setTown',
+        'zip' => 'setZip'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -155,17 +164,19 @@ class Pickup implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'address' => 'getAddress',
-'altitude' => 'getAltitude',
-'check_pickup' => 'getCheckPickup',
-'description' => 'getDescription',
-'image' => 'getImage',
-'latitude' => 'getLatitude',
-'longitude' => 'getLongitude',
-'number' => 'getNumber',
-'pickup_id' => 'getPickupId',
-'stop_name' => 'getStopName',
-'town' => 'getTown',
-'zip' => 'getZip'    ];
+        'altitude' => 'getAltitude',
+        'check_pickup' => 'getCheckPickup',
+        'description' => 'getDescription',
+        'image' => 'getImage',
+        'latitude' => 'getLatitude',
+        'longitude' => 'getLongitude',
+        'number' => 'getNumber',
+        'pickup_id' => 'getPickupId',
+        'stop_name' => 'getStopName',
+        'town' => 'getTown',
+        'zip' => 'getZip'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -208,7 +219,7 @@ class Pickup implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

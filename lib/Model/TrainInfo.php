@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TrainInfo
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TrainInfo Class Doc Comment
@@ -58,7 +59,9 @@ class TrainInfo implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'train_company_name' => 'string',
-'train_number' => 'string'    ];
+        'train_number' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class TrainInfo implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'train_company_name' => null,
-'train_number' => null    ];
+        'train_number' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class TrainInfo implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'train_company_name' => 'trainCompanyName',
-'train_number' => 'trainNumber'    ];
+        'train_number' => 'trainNumber'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class TrainInfo implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'train_company_name' => 'setTrainCompanyName',
-'train_number' => 'setTrainNumber'    ];
+        'train_number' => 'setTrainNumber'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class TrainInfo implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'train_company_name' => 'getTrainCompanyName',
-'train_number' => 'getTrainNumber'    ];
+        'train_number' => 'getTrainNumber'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class TrainInfo implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

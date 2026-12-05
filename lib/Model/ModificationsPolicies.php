@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ModificationsPolicies
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * ModificationsPolicies Class Doc Comment
@@ -58,7 +59,9 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'cancellation' => 'bool',
-'modification' => 'bool'    ];
+        'modification' => 'bool'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'cancellation' => null,
-'modification' => null    ];
+        'modification' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'cancellation' => 'cancellation',
-'modification' => 'modification'    ];
+        'modification' => 'modification'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'cancellation' => 'setCancellation',
-'modification' => 'setModification'    ];
+        'modification' => 'setModification'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'cancellation' => 'getCancellation',
-'modification' => 'getModification'    ];
+        'modification' => 'getModification'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class ModificationsPolicies implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

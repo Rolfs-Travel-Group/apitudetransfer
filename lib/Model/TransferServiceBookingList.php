@@ -1,4 +1,5 @@
 <?php
+
 /**
  * TransferServiceBookingList
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * TransferServiceBookingList Class Doc Comment
@@ -58,12 +59,14 @@ class TransferServiceBookingList implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'cancellation_policies' => '\Swagger\Client\Model\CancellationPolicy[]',
-'category' => '\Swagger\Client\Model\Category',
-'links' => '\Swagger\Client\Model\Link[]',
-'pickup_information' => '\Swagger\Client\Model\PickupInformation',
-'price' => '\Swagger\Client\Model\Price',
-'transfer_type' => 'string',
-'vehicle' => '\Swagger\Client\Model\Vehicle'    ];
+        'category' => '\Swagger\Client\Model\Category',
+        'links' => '\Swagger\Client\Model\Link[]',
+        'pickup_information' => '\Swagger\Client\Model\PickupInformation',
+        'price' => '\Swagger\Client\Model\Price',
+        'transfer_type' => 'string',
+        'vehicle' => '\Swagger\Client\Model\Vehicle'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -72,12 +75,14 @@ class TransferServiceBookingList implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'cancellation_policies' => null,
-'category' => null,
-'links' => null,
-'pickup_information' => null,
-'price' => null,
-'transfer_type' => null,
-'vehicle' => null    ];
+        'category' => null,
+        'links' => null,
+        'pickup_information' => null,
+        'price' => null,
+        'transfer_type' => null,
+        'vehicle' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -107,12 +112,14 @@ class TransferServiceBookingList implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'cancellation_policies' => 'cancellationPolicies',
-'category' => 'category',
-'links' => 'links',
-'pickup_information' => 'pickupInformation',
-'price' => 'price',
-'transfer_type' => 'transferType',
-'vehicle' => 'vehicle'    ];
+        'category' => 'category',
+        'links' => 'links',
+        'pickup_information' => 'pickupInformation',
+        'price' => 'price',
+        'transfer_type' => 'transferType',
+        'vehicle' => 'vehicle'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -121,12 +128,14 @@ class TransferServiceBookingList implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'cancellation_policies' => 'setCancellationPolicies',
-'category' => 'setCategory',
-'links' => 'setLinks',
-'pickup_information' => 'setPickupInformation',
-'price' => 'setPrice',
-'transfer_type' => 'setTransferType',
-'vehicle' => 'setVehicle'    ];
+        'category' => 'setCategory',
+        'links' => 'setLinks',
+        'pickup_information' => 'setPickupInformation',
+        'price' => 'setPrice',
+        'transfer_type' => 'setTransferType',
+        'vehicle' => 'setVehicle'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -135,12 +144,14 @@ class TransferServiceBookingList implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'cancellation_policies' => 'getCancellationPolicies',
-'category' => 'getCategory',
-'links' => 'getLinks',
-'pickup_information' => 'getPickupInformation',
-'price' => 'getPrice',
-'transfer_type' => 'getTransferType',
-'vehicle' => 'getVehicle'    ];
+        'category' => 'getCategory',
+        'links' => 'getLinks',
+        'pickup_information' => 'getPickupInformation',
+        'price' => 'getPrice',
+        'transfer_type' => 'getTransferType',
+        'vehicle' => 'getVehicle'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -184,7 +195,7 @@ class TransferServiceBookingList implements ModelInterface, ArrayAccess
     }
 
     const TRANSFER_TYPE__PRIVATE = 'PRIVATE';
-const TRANSFER_TYPE_SHARED = 'SHARED';
+    const TRANSFER_TYPE_SHARED = 'SHARED';
 
     /**
      * Gets allowable values of the enum
@@ -195,7 +206,9 @@ const TRANSFER_TYPE_SHARED = 'SHARED';
     {
         return [
             self::TRANSFER_TYPE__PRIVATE,
-self::TRANSFER_TYPE_SHARED,        ];
+            self::TRANSFER_TYPE_SHARED,
+
+        ];
     }
 
     /**

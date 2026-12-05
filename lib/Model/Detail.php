@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Detail
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Detail Class Doc Comment
@@ -58,11 +59,13 @@ class Detail implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'arrival_flight_number' => 'string',
-'arrival_ship_name' => 'string',
-'arrival_train_info' => '\Swagger\Client\Model\TrainInfo',
-'departure_flight_number' => 'string',
-'departure_ship_name' => 'string',
-'departure_train_info' => '\Swagger\Client\Model\TrainInfo'    ];
+        'arrival_ship_name' => 'string',
+        'arrival_train_info' => '\Swagger\Client\Model\TrainInfo',
+        'departure_flight_number' => 'string',
+        'departure_ship_name' => 'string',
+        'departure_train_info' => '\Swagger\Client\Model\TrainInfo'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -71,11 +74,13 @@ class Detail implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'arrival_flight_number' => null,
-'arrival_ship_name' => null,
-'arrival_train_info' => null,
-'departure_flight_number' => null,
-'departure_ship_name' => null,
-'departure_train_info' => null    ];
+        'arrival_ship_name' => null,
+        'arrival_train_info' => null,
+        'departure_flight_number' => null,
+        'departure_ship_name' => null,
+        'departure_train_info' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -105,11 +110,13 @@ class Detail implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'arrival_flight_number' => 'arrivalFlightNumber',
-'arrival_ship_name' => 'arrivalShipName',
-'arrival_train_info' => 'arrivalTrainInfo',
-'departure_flight_number' => 'departureFlightNumber',
-'departure_ship_name' => 'departureShipName',
-'departure_train_info' => 'departureTrainInfo'    ];
+        'arrival_ship_name' => 'arrivalShipName',
+        'arrival_train_info' => 'arrivalTrainInfo',
+        'departure_flight_number' => 'departureFlightNumber',
+        'departure_ship_name' => 'departureShipName',
+        'departure_train_info' => 'departureTrainInfo'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -118,11 +125,13 @@ class Detail implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'arrival_flight_number' => 'setArrivalFlightNumber',
-'arrival_ship_name' => 'setArrivalShipName',
-'arrival_train_info' => 'setArrivalTrainInfo',
-'departure_flight_number' => 'setDepartureFlightNumber',
-'departure_ship_name' => 'setDepartureShipName',
-'departure_train_info' => 'setDepartureTrainInfo'    ];
+        'arrival_ship_name' => 'setArrivalShipName',
+        'arrival_train_info' => 'setArrivalTrainInfo',
+        'departure_flight_number' => 'setDepartureFlightNumber',
+        'departure_ship_name' => 'setDepartureShipName',
+        'departure_train_info' => 'setDepartureTrainInfo'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -131,11 +140,13 @@ class Detail implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'arrival_flight_number' => 'getArrivalFlightNumber',
-'arrival_ship_name' => 'getArrivalShipName',
-'arrival_train_info' => 'getArrivalTrainInfo',
-'departure_flight_number' => 'getDepartureFlightNumber',
-'departure_ship_name' => 'getDepartureShipName',
-'departure_train_info' => 'getDepartureTrainInfo'    ];
+        'arrival_ship_name' => 'getArrivalShipName',
+        'arrival_train_info' => 'getArrivalTrainInfo',
+        'departure_flight_number' => 'getDepartureFlightNumber',
+        'departure_ship_name' => 'getDepartureShipName',
+        'departure_train_info' => 'getDepartureTrainInfo'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -178,7 +189,7 @@ class Detail implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

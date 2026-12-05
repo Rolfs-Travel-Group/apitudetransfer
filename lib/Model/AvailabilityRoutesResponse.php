@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AvailabilityRoutesResponse
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * AvailabilityRoutesResponse Class Doc Comment
@@ -58,7 +59,9 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'routes' => '\Swagger\Client\Model\Route[]',
-'search' => '\Swagger\Client\Model\AvailabilityRoutesRequest'    ];
+        'search' => '\Swagger\Client\Model\AvailabilityRoutesRequest'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'routes' => null,
-'search' => null    ];
+        'search' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'routes' => 'routes',
-'search' => 'search'    ];
+        'search' => 'search'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'routes' => 'setRoutes',
-'search' => 'setSearch'    ];
+        'search' => 'setSearch'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'routes' => 'getRoutes',
-'search' => 'getSearch'    ];
+        'search' => 'getSearch'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class AvailabilityRoutesResponse implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

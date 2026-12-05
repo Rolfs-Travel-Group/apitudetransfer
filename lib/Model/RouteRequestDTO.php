@@ -1,4 +1,5 @@
 <?php
+
 /**
  * RouteRequestDTO
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * RouteRequestDTO Class Doc Comment
@@ -58,7 +59,9 @@ class RouteRequestDTO implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'date_time' => 'string',
-'id' => 'string'    ];
+        'id' => 'string'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -67,7 +70,9 @@ class RouteRequestDTO implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'date_time' => null,
-'id' => null    ];
+        'id' => null
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -97,7 +102,9 @@ class RouteRequestDTO implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'date_time' => 'dateTime',
-'id' => 'id'    ];
+        'id' => 'id'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -106,7 +113,9 @@ class RouteRequestDTO implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'date_time' => 'setDateTime',
-'id' => 'setId'    ];
+        'id' => 'setId'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -115,7 +124,9 @@ class RouteRequestDTO implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'date_time' => 'getDateTime',
-'id' => 'getId'    ];
+        'id' => 'getId'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -158,7 +169,7 @@ class RouteRequestDTO implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values

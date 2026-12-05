@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Occupancy
  *
@@ -28,8 +29,8 @@
 
 namespace Swagger\Client\Model;
 
-use \ArrayAccess;
-use \Swagger\Client\ObjectSerializer;
+use ArrayAccess;
+use Swagger\Client\ObjectSerializer;
 
 /**
  * Occupancy Class Doc Comment
@@ -58,8 +59,10 @@ class Occupancy implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'adults' => 'int',
-'children' => 'int',
-'infants' => 'int'    ];
+        'children' => 'int',
+        'infants' => 'int'
+
+    ];
 
     /**
       * Array of property to format mappings. Used for (de)serialization
@@ -68,8 +71,10 @@ class Occupancy implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'adults' => 'int32',
-'children' => 'int32',
-'infants' => 'int32'    ];
+        'children' => 'int32',
+        'infants' => 'int32'
+
+    ];
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -99,8 +104,10 @@ class Occupancy implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'adults' => 'adults',
-'children' => 'children',
-'infants' => 'infants'    ];
+        'children' => 'children',
+        'infants' => 'infants'
+
+    ];
 
     /**
      * Array of attributes to setter functions (for deserialization of responses)
@@ -109,8 +116,10 @@ class Occupancy implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'adults' => 'setAdults',
-'children' => 'setChildren',
-'infants' => 'setInfants'    ];
+        'children' => 'setChildren',
+        'infants' => 'setInfants'
+
+    ];
 
     /**
      * Array of attributes to getter functions (for serialization of requests)
@@ -119,8 +128,10 @@ class Occupancy implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'adults' => 'getAdults',
-'children' => 'getChildren',
-'infants' => 'getInfants'    ];
+        'children' => 'getChildren',
+        'infants' => 'getInfants'
+
+    ];
 
     /**
      * Array of attributes where the key is the local name,
@@ -163,7 +174,7 @@ class Occupancy implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
-    
+
 
     /**
      * Associative array for storing property values
