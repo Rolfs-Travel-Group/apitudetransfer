@@ -64,7 +64,7 @@ class FieldError implements ModelInterface, \ArrayAccess
     /**
       * Array of property to format mappings. Used for (de)serialization
       *
-      * @var string[]
+      * @var array<string, string|null>
       */
     protected static $swaggerFormats = [
         'code' => null,
