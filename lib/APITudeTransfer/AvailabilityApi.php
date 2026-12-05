@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AvailabilityApi
  * PHP version 5
@@ -11,8 +12,6 @@
 
 /**
  * Transfer Booking API
- *
- * # APItude Transfer Booking API  APItude also includes now the ability to book transfers. This API will provide you with availability for transfer services and allow you to distribute those not only through the websites but also is thought to support mobile and tablets.  APItude for transfers API is designed to provide Hotelbeds Group clients with a set of API calls to:   * Enable the construction or creation of a complete transfer website or mobile application (app) * Integrate transfer services into existing systems both internal and external. * Integrate transfers contents for transfers into a common CMS for all the products being distributed.  **Transfer Booking API** provides all the needed calls (operations) to develop your booking funnel, confirm a booking and obtain the relevant information for a customer to enjoy the transfer service that he or she bought.  To obtain and cache the static content you can use [Transfers Cache API](), an API designed to return all the static information needed to operate the Transfers BookingAPI as quickly and simple as possible.
  *
  * OpenAPI spec version: 1.0
  * Contact: integrations.btb@hotelbeds.com
@@ -63,11 +62,6 @@ class AvailabilityApi
      */
     protected $headerSelector;
 
-    /**
-     * @param ClientInterface $client
-     * @param Configuration   $config
-     * @param HeaderSelector  $selector
-     */
     public function __construct(
         ?ClientInterface $client = null,
         ?Configuration $config = null,
@@ -78,9 +72,6 @@ class AvailabilityApi
         $this->headerSelector = $selector ?: new HeaderSelector();
     }
 
-    /**
-     * @return Configuration
-     */
     public function getConfig(): Configuration
     {
         return $this->config;
@@ -178,7 +169,6 @@ class AvailabilityApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -386,7 +376,6 @@ class AvailabilityApi
         $httpBody = '';
         $multipart = false;
 
-
         // path params
         if ($language !== null) {
             $resourcePath = str_replace(
@@ -460,9 +449,6 @@ class AvailabilityApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -474,15 +460,8 @@ class AvailabilityApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -493,10 +472,8 @@ class AvailabilityApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -623,7 +600,6 @@ class AvailabilityApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -840,7 +816,6 @@ class AvailabilityApi
         $httpBody = '';
         $multipart = false;
 
-
         // path params
         if ($language !== null) {
             $resourcePath = str_replace(
@@ -922,9 +897,6 @@ class AvailabilityApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -936,15 +908,8 @@ class AvailabilityApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -955,10 +920,8 @@ class AvailabilityApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -1004,13 +967,23 @@ class AvailabilityApi
      * @param  string $vehicle Used for filtering results. Availability routes can be filtered by vehicle. (optional)
      * @param  string $type Used for filtering results. Availability routes can be filtered by type. (optional)
      * @param  string $category Used for filtering results. Availability routes can be filtered by category. (optional)
-     * @param  bool $allow_partial_results Show the results of the routes including no results or exception errors (optional, default to true)
+     * @param  string $allow_partial_results Show the results of the routes including no results or exception errors, 'true' or 'false' (optional, default to 'true')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return ?\Swagger\Client\Model\AvailabilityResponse
      */
-    public function availability2($body, $language, $adults, $children, $infants, $vehicle = null, $type = null, $category = null, $allow_partial_results = 'true'): ?\Swagger\Client\Model\AvailabilityResponse
+    public function availability2(
+        $body,
+        $language,
+        $adults,
+        $children,
+        $infants,
+        $vehicle = null,
+        $type = null,
+        $category = null,
+        $allow_partial_results = 'true',
+    ): ?\Swagger\Client\Model\AvailabilityResponse
     {
         [$response] = $this->availability2WithHttpInfo($body, $language, $adults, $children, $infants, $vehicle, $type, $category, $allow_partial_results);
         return $response;
@@ -1029,7 +1002,7 @@ class AvailabilityApi
      * @param  string $vehicle Used for filtering results. Availability routes can be filtered by vehicle. (optional)
      * @param  string $type Used for filtering results. Availability routes can be filtered by type. (optional)
      * @param  string $category Used for filtering results. Availability routes can be filtered by category. (optional)
-     * @param  bool $allow_partial_results Show the results of the routes including no results or exception errors (optional, default to true)
+     * @param  string $allow_partial_results Show the results of the routes including no results or exception errors, 'true' or 'false' (optional, default to 'true')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -1083,7 +1056,6 @@ class AvailabilityApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -1136,12 +1108,22 @@ class AvailabilityApi
      * @param  string $vehicle Used for filtering results. Availability routes can be filtered by vehicle. (optional)
      * @param  string $type Used for filtering results. Availability routes can be filtered by type. (optional)
      * @param  string $category Used for filtering results. Availability routes can be filtered by category. (optional)
-     * @param  bool $allow_partial_results Show the results of the routes including no results or exception errors (optional, default to true)
+     * @param  string $allow_partial_results Show the results of the routes including no results or exception errors, 'true' or 'false' (optional, default to 'true')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function availability2Async($body, $language, $adults, $children, $infants, $vehicle = null, $type = null, $category = null, $allow_partial_results = 'true'): \GuzzleHttp\Promise\PromiseInterface
+    public function availability2Async(
+        $body,
+        $language,
+        $adults,
+        $children,
+        $infants,
+        $vehicle = null,
+        $type = null,
+        $category = null,
+        $allow_partial_results = 'true',
+    ): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->availability2AsyncWithHttpInfo($body, $language, $adults, $children, $infants, $vehicle, $type, $category, $allow_partial_results)
             ->then(
@@ -1164,12 +1146,22 @@ class AvailabilityApi
      * @param  string $vehicle Used for filtering results. Availability routes can be filtered by vehicle. (optional)
      * @param  string $type Used for filtering results. Availability routes can be filtered by type. (optional)
      * @param  string $category Used for filtering results. Availability routes can be filtered by category. (optional)
-     * @param  bool $allow_partial_results Show the results of the routes including no results or exception errors (optional, default to true)
+     * @param  string $allow_partial_results Show the results of the routes including no results or exception errors, 'true' or 'false' (optional, default to 'true')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function availability2AsyncWithHttpInfo($body, $language, $adults, $children, $infants, $vehicle = null, $type = null, $category = null, $allow_partial_results = 'true'): \GuzzleHttp\Promise\PromiseInterface
+    public function availability2AsyncWithHttpInfo(
+        $body,
+        $language,
+        $adults,
+        $children,
+        $infants,
+        $vehicle = null,
+        $type = null,
+        $category = null,
+        $allow_partial_results = 'true',
+    ): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\AvailabilityResponse';
         $request = $this->availability2Request($body, $language, $adults, $children, $infants, $vehicle, $type, $category, $allow_partial_results);
@@ -1222,7 +1214,7 @@ class AvailabilityApi
      * @param  string $vehicle Used for filtering results. Availability routes can be filtered by vehicle. (optional)
      * @param  string $type Used for filtering results. Availability routes can be filtered by type. (optional)
      * @param  string $category Used for filtering results. Availability routes can be filtered by category. (optional)
-     * @param  bool $allow_partial_results Show the results of the routes including no results or exception errors (optional, default to true)
+     * @param  string $allow_partial_results Show the results of the routes including no results or exception errors, 'true' or 'false' (optional, default to 'true')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -1317,12 +1309,6 @@ class AvailabilityApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-        if (isset($body)) {
-            $_tempBody = $body;
-        }
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -1334,33 +1320,11 @@ class AvailabilityApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $multipartContents[] = [
-                        'name' => $formParamName,
-                        'contents' => $formParamValue
-                    ];
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
-            } else {
-                // for HTTP post (form)
-                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
-            }
+        // for model (json/xml): the body is required, see above
+        $httpBody = $body;
+        // \stdClass has no __toString(), so we should encode it manually
+        if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
+            $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
         }
 
         // this endpoint requires API key authentication

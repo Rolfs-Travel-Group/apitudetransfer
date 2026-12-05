@@ -1,4 +1,5 @@
 <?php
+
 /**
  * BookingApi
  * PHP version 5
@@ -11,8 +12,6 @@
 
 /**
  * Transfer Booking API
- *
- * # APItude Transfer Booking API  APItude also includes now the ability to book transfers. This API will provide you with availability for transfer services and allow you to distribute those not only through the websites but also is thought to support mobile and tablets.  APItude for transfers API is designed to provide Hotelbeds Group clients with a set of API calls to:   * Enable the construction or creation of a complete transfer website or mobile application (app) * Integrate transfer services into existing systems both internal and external. * Integrate transfers contents for transfers into a common CMS for all the products being distributed.  **Transfer Booking API** provides all the needed calls (operations) to develop your booking funnel, confirm a booking and obtain the relevant information for a customer to enjoy the transfer service that he or she bought.  To obtain and cache the static content you can use [Transfers Cache API](), an API designed to return all the static information needed to operate the Transfers BookingAPI as quickly and simple as possible.
  *
  * OpenAPI spec version: 1.0
  * Contact: integrations.btb@hotelbeds.com
@@ -63,11 +62,6 @@ class BookingApi
      */
     protected $headerSelector;
 
-    /**
-     * @param ClientInterface $client
-     * @param Configuration   $config
-     * @param HeaderSelector  $selector
-     */
     public function __construct(
         ?ClientInterface $client = null,
         ?Configuration $config = null,
@@ -78,9 +72,6 @@ class BookingApi
         $this->headerSelector = $selector ?: new HeaderSelector();
     }
 
-    /**
-     * @return Configuration
-     */
     public function getConfig(): Configuration
     {
         return $this->config;
@@ -93,7 +84,7 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -112,13 +103,13 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function bookingWithHttpInfo($language, $reference, $simulation = 'false'):array
+    public function bookingWithHttpInfo($language, $reference, $simulation = 'false'): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->bookingRequest($language, $reference, $simulation);
@@ -166,7 +157,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -197,12 +187,12 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bookingAsync($language, $reference, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function bookingAsync($language, $reference, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->bookingAsyncWithHttpInfo($language, $reference, $simulation)
             ->then(
@@ -219,12 +209,12 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function bookingAsyncWithHttpInfo($language, $reference, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function bookingAsyncWithHttpInfo($language, $reference, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->bookingRequest($language, $reference, $simulation);
@@ -271,12 +261,12 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function bookingRequest($language, $reference, $simulation = 'false'):Request
+    protected function bookingRequest($language, $reference, $simulation = 'false'): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -320,9 +310,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -334,15 +321,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -353,10 +333,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -396,13 +374,13 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking1($language, $reference, $simulation = 'false'):\Swagger\Client\Model\BookingResponse
+    public function booking1($language, $reference, $simulation = 'false'): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking1WithHttpInfo($language, $reference, $simulation);
         return $response;
@@ -415,13 +393,13 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking1WithHttpInfo($language, $reference, $simulation = 'false'):array
+    public function booking1WithHttpInfo($language, $reference, $simulation = 'false'): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking1Request($language, $reference, $simulation);
@@ -469,7 +447,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -500,12 +477,12 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking1Async($language, $reference, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function booking1Async($language, $reference, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking1AsyncWithHttpInfo($language, $reference, $simulation)
             ->then(
@@ -522,12 +499,12 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking1AsyncWithHttpInfo($language, $reference, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function booking1AsyncWithHttpInfo($language, $reference, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking1Request($language, $reference, $simulation);
@@ -574,12 +551,12 @@ class BookingApi
      *
      * @param  string $language language iso code of response (required)
      * @param  string $reference reference (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking1Request($language, $reference, $simulation = 'false'):Request
+    protected function booking1Request($language, $reference, $simulation = 'false'): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -623,9 +600,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -637,15 +611,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -656,10 +623,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -704,7 +669,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking2($body, $x_platform_id = null):\Swagger\Client\Model\BookingResponse
+    public function booking2($body, $x_platform_id = null): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking2WithHttpInfo($body, $x_platform_id);
         return $response;
@@ -722,7 +687,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking2WithHttpInfo($body, $x_platform_id = null):array
+    public function booking2WithHttpInfo($body, $x_platform_id = null): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking2Request($body, $x_platform_id);
@@ -770,7 +735,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -805,7 +769,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking2Async($body, $x_platform_id = null):\GuzzleHttp\Promise\PromiseInterface
+    public function booking2Async($body, $x_platform_id = null): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking2AsyncWithHttpInfo($body, $x_platform_id)
             ->then(
@@ -826,7 +790,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking2AsyncWithHttpInfo($body, $x_platform_id = null):\GuzzleHttp\Promise\PromiseInterface
+    public function booking2AsyncWithHttpInfo($body, $x_platform_id = null): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking2Request($body, $x_platform_id);
@@ -877,7 +841,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking2Request($body, $x_platform_id = null):Request
+    protected function booking2Request($body, $x_platform_id = null): Request
     {
         // verify the required parameter 'body' is set
         if ($body === null || (is_array($body) && count($body) === 0)) {
@@ -898,13 +862,6 @@ class BookingApi
             $headerParams['X-Platform-ID'] = ObjectSerializer::toHeaderValue($x_platform_id);
         }
 
-
-        // body params
-        $_tempBody = null;
-        if (isset($body)) {
-            $_tempBody = $body;
-        }
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -916,33 +873,11 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $multipartContents[] = [
-                        'name' => $formParamName,
-                        'contents' => $formParamValue
-                    ];
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
-            } else {
-                // for HTTP post (form)
-                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
-            }
+        // for model (json/xml): the body is required, see above
+        $httpBody = $body;
+        // \stdClass has no __toString(), so we should encode it manually
+        if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
+            $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
         }
 
         // this endpoint requires API key authentication
@@ -983,7 +918,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking3($body, $x_platform_id = null):\Swagger\Client\Model\BookingResponse
+    public function booking3($body, $x_platform_id = null): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking3WithHttpInfo($body, $x_platform_id);
         return $response;
@@ -1001,7 +936,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking3WithHttpInfo($body, $x_platform_id = null):array
+    public function booking3WithHttpInfo($body, $x_platform_id = null): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking3Request($body, $x_platform_id);
@@ -1049,7 +984,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -1084,7 +1018,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking3Async($body, $x_platform_id = null):\GuzzleHttp\Promise\PromiseInterface
+    public function booking3Async($body, $x_platform_id = null): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking3AsyncWithHttpInfo($body, $x_platform_id)
             ->then(
@@ -1105,7 +1039,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking3AsyncWithHttpInfo($body, $x_platform_id = null):\GuzzleHttp\Promise\PromiseInterface
+    public function booking3AsyncWithHttpInfo($body, $x_platform_id = null): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking3Request($body, $x_platform_id);
@@ -1156,7 +1090,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking3Request($body, $x_platform_id = null):Request
+    protected function booking3Request($body, $x_platform_id = null): Request
     {
         // verify the required parameter 'body' is set
         if ($body === null || (is_array($body) && count($body) === 0)) {
@@ -1177,13 +1111,6 @@ class BookingApi
             $headerParams['X-Platform-ID'] = ObjectSerializer::toHeaderValue($x_platform_id);
         }
 
-
-        // body params
-        $_tempBody = null;
-        if (isset($body)) {
-            $_tempBody = $body;
-        }
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -1195,33 +1122,11 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $multipartContents[] = [
-                        'name' => $formParamName,
-                        'contents' => $formParamValue
-                    ];
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
-            } else {
-                // for HTTP post (form)
-                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
-            }
+        // for model (json/xml): the body is required, see above
+        $httpBody = $body;
+        // \stdClass has no __toString(), so we should encode it manually
+        if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
+            $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
         }
 
         // this endpoint requires API key authentication
@@ -1262,7 +1167,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking4($language, $reference):\Swagger\Client\Model\BookingResponse
+    public function booking4($language, $reference): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking4WithHttpInfo($language, $reference);
         return $response;
@@ -1280,7 +1185,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking4WithHttpInfo($language, $reference):array
+    public function booking4WithHttpInfo($language, $reference): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking4Request($language, $reference);
@@ -1328,7 +1233,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -1379,7 +1283,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking4Async($language, $reference):\GuzzleHttp\Promise\PromiseInterface
+    public function booking4Async($language, $reference): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking4AsyncWithHttpInfo($language, $reference)
             ->then(
@@ -1400,7 +1304,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking4AsyncWithHttpInfo($language, $reference):\GuzzleHttp\Promise\PromiseInterface
+    public function booking4AsyncWithHttpInfo($language, $reference): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking4Request($language, $reference);
@@ -1451,7 +1355,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking4Request($language, $reference):Request
+    protected function booking4Request($language, $reference): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -1473,7 +1377,6 @@ class BookingApi
         $httpBody = '';
         $multipart = false;
 
-
         // path params
         if ($language !== null) {
             $resourcePath = str_replace(
@@ -1491,9 +1394,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -1505,15 +1405,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1524,10 +1417,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -1572,7 +1463,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking5($language, $reference):\Swagger\Client\Model\BookingResponse
+    public function booking5($language, $reference): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking5WithHttpInfo($language, $reference);
         return $response;
@@ -1590,7 +1481,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking5WithHttpInfo($language, $reference):array
+    public function booking5WithHttpInfo($language, $reference): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking5Request($language, $reference);
@@ -1638,7 +1529,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -1689,7 +1579,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking5Async($language, $reference):\GuzzleHttp\Promise\PromiseInterface
+    public function booking5Async($language, $reference): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking5AsyncWithHttpInfo($language, $reference)
             ->then(
@@ -1710,7 +1600,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking5AsyncWithHttpInfo($language, $reference):\GuzzleHttp\Promise\PromiseInterface
+    public function booking5AsyncWithHttpInfo($language, $reference): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking5Request($language, $reference);
@@ -1761,7 +1651,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking5Request($language, $reference):Request
+    protected function booking5Request($language, $reference): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -1783,7 +1673,6 @@ class BookingApi
         $httpBody = '';
         $multipart = false;
 
-
         // path params
         if ($language !== null) {
             $resourcePath = str_replace(
@@ -1801,9 +1690,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -1815,15 +1701,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1834,10 +1713,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -1888,7 +1765,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingListResponse
      */
-    public function booking6($language, $from_date = null, $to_date = null, $date_type = null, $offset = '1', $limit = '1', $agency = null, $surname = null):\Swagger\Client\Model\BookingListResponse
+    public function booking6($language, $from_date = null, $to_date = null, $date_type = null, $offset = 1, $limit = 1, $agency = null, $surname = null): \Swagger\Client\Model\BookingListResponse
     {
         [$response] = $this->booking6WithHttpInfo($language, $from_date, $to_date, $date_type, $offset, $limit, $agency, $surname);
         return $response;
@@ -1912,7 +1789,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking6WithHttpInfo($language, $from_date = null, $to_date = null, $date_type = null, $offset = '1', $limit = '1', $agency = null, $surname = null):array
+    public function booking6WithHttpInfo($language, $from_date = null, $to_date = null, $date_type = null, $offset = 1, $limit = 1, $agency = null, $surname = null): array
     {
         $returnType = '\Swagger\Client\Model\BookingListResponse';
         $request = $this->booking6Request($language, $from_date, $to_date, $date_type, $offset, $limit, $agency, $surname);
@@ -1960,7 +1837,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -2017,7 +1893,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking6Async($language, $from_date = null, $to_date = null, $date_type = null, $offset = '1', $limit = '1', $agency = null, $surname = null):\GuzzleHttp\Promise\PromiseInterface
+    public function booking6Async($language, $from_date = null, $to_date = null, $date_type = null, $offset = 1, $limit = 1, $agency = null, $surname = null): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking6AsyncWithHttpInfo($language, $from_date, $to_date, $date_type, $offset, $limit, $agency, $surname)
             ->then(
@@ -2044,7 +1920,16 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking6AsyncWithHttpInfo($language, $from_date = null, $to_date = null, $date_type = null, $offset = '1', $limit = '1', $agency = null, $surname = null):\GuzzleHttp\Promise\PromiseInterface
+    public function booking6AsyncWithHttpInfo(
+        $language,
+        $from_date = null,
+        $to_date = null,
+        $date_type = null,
+        $offset = 1,
+        $limit = 1,
+        $agency = null,
+        $surname = null,
+    ): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingListResponse';
         $request = $this->booking6Request($language, $from_date, $to_date, $date_type, $offset, $limit, $agency, $surname);
@@ -2101,7 +1986,7 @@ class BookingApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking6Request($language, $from_date = null, $to_date = null, $date_type = null, $offset = '1', $limit = '1', $agency = null, $surname = null):Request
+    protected function booking6Request($language, $from_date = null, $to_date = null, $date_type = null, $offset = 1, $limit = 1, $agency = null, $surname = null): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -2155,9 +2040,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -2169,15 +2051,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2188,10 +2063,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -2232,13 +2105,13 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking7($language, $reference, $id, $simulation = 'false'):\Swagger\Client\Model\BookingResponse
+    public function booking7($language, $reference, $id, $simulation = 'false'): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking7WithHttpInfo($language, $reference, $id, $simulation);
         return $response;
@@ -2252,13 +2125,13 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking7WithHttpInfo($language, $reference, $id, $simulation = 'false'):array
+    public function booking7WithHttpInfo($language, $reference, $id, $simulation = 'false'): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking7Request($language, $reference, $id, $simulation);
@@ -2306,7 +2179,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -2338,12 +2210,12 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking7Async($language, $reference, $id, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function booking7Async($language, $reference, $id, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking7AsyncWithHttpInfo($language, $reference, $id, $simulation)
             ->then(
@@ -2361,12 +2233,12 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking7AsyncWithHttpInfo($language, $reference, $id, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function booking7AsyncWithHttpInfo($language, $reference, $id, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking7Request($language, $reference, $id, $simulation);
@@ -2414,12 +2286,12 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking7Request($language, $reference, $id, $simulation = 'false'):Request
+    protected function booking7Request($language, $reference, $id, $simulation = 'false'): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -2477,9 +2349,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -2491,15 +2360,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2510,10 +2372,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -2554,13 +2414,13 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\BookingResponse
      */
-    public function booking8($language, $reference, $id, $simulation = 'false'):\Swagger\Client\Model\BookingResponse
+    public function booking8($language, $reference, $id, $simulation = 'false'): \Swagger\Client\Model\BookingResponse
     {
         [$response] = $this->booking8WithHttpInfo($language, $reference, $id, $simulation);
         return $response;
@@ -2574,13 +2434,13 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\BookingResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function booking8WithHttpInfo($language, $reference, $id, $simulation = 'false'):array
+    public function booking8WithHttpInfo($language, $reference, $id, $simulation = 'false'): array
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking8Request($language, $reference, $id, $simulation);
@@ -2628,7 +2488,6 @@ class BookingApi
                 $response->getStatusCode(),
                 $response->getHeaders()
             ];
-
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
@@ -2660,12 +2519,12 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking8Async($language, $reference, $id, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function booking8Async($language, $reference, $id, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         return $this->booking8AsyncWithHttpInfo($language, $reference, $id, $simulation)
             ->then(
@@ -2683,12 +2542,12 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function booking8AsyncWithHttpInfo($language, $reference, $id, $simulation = 'false'):\GuzzleHttp\Promise\PromiseInterface
+    public function booking8AsyncWithHttpInfo($language, $reference, $id, $simulation = 'false'): \GuzzleHttp\Promise\PromiseInterface
     {
         $returnType = '\Swagger\Client\Model\BookingResponse';
         $request = $this->booking8Request($language, $reference, $id, $simulation);
@@ -2736,12 +2595,12 @@ class BookingApi
      * @param  string $language language iso code of response (required)
      * @param  string $reference booking reference (required)
      * @param  string $id transfer identifier (required)
-     * @param  bool $simulation simulation (optional, default to false)
+     * @param  string $simulation simulation, 'true' or 'false' (optional, default to 'false')
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function booking8Request($language, $reference, $id, $simulation = 'false'):Request
+    protected function booking8Request($language, $reference, $id, $simulation = 'false'): Request
     {
         // verify the required parameter 'language' is set
         if ($language === null || (is_array($language) && count($language) === 0)) {
@@ -2799,9 +2658,6 @@ class BookingApi
             );
         }
 
-        // body params
-        $_tempBody = null;
-
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
                 ['application/json;charset=UTF-8']
@@ -2813,15 +2669,8 @@ class BookingApi
             );
         }
 
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            // \stdClass has no __toString(), so we should encode it manually
-            if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
-            }
-        } elseif (count($formParams) > 0) {
+        // for HTTP post (form)
+        if (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2832,10 +2681,8 @@ class BookingApi
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif ($headers['Content-Type'] === 'application/json') {
                 $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-
             } else {
                 // for HTTP post (form)
                 $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
@@ -2874,7 +2721,7 @@ class BookingApi
      * @throws \RuntimeException on file opening failure
      * @return array of http client options
      */
-    protected function createHttpClientOption():array
+    protected function createHttpClientOption(): array
     {
         $options = [];
         if ($this->config->getDebug()) {
